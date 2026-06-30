@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="'Segoe UI', Arial, sans-serif">
+  <!-- Background -->
+  <rect width="800" height="500" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="400" y="30" font-size="15" fill="#1A202C" font-weight="bold" text-anchor="middle">Chunking Strategies Comparison</text>
+
+  <!-- Column headers -->
+  <text x="120" y="55" font-size="11" fill="#6B7280" font-weight="bold" text-anchor="middle">Strategy</text>
+  <text x="450" y="55" font-size="11" fill="#6B7280" font-weight="bold" text-anchor="middle">Visual Representation</text>
+  <text x="710" y="55" font-size="11" fill="#6B7280" font-weight="bold" text-anchor="middle">Key Property</text>
+  <line x1="20" y1="60" x2="780" y2="60" stroke="#E5E7EB" stroke-width="1.5"/>
+
+  <!-- ==================== ROW 1: Fixed-size ==================== -->
+  <rect x="20" y="68" width="760" height="72" rx="6" fill="#EBF4FF" stroke="#BEE3F8" stroke-width="1"/>
+  <!-- Label -->
+  <text x="120" y="94" font-size="12" fill="#1A4E8A" font-weight="bold" text-anchor="middle">1. Fixed-Size</text>
+  <text x="120" y="110" font-size="9" fill="#4A5568" text-anchor="middle">chunk_size=512</text>
+  <text x="120" y="124" font-size="9" fill="#4A5568" text-anchor="middle">overlap=50 tokens</text>
+
+  <!-- Fixed blocks -->
+  <rect x="240" y="78" width="70" height="50" rx="4" fill="#2B6CB0" opacity="0.85"/>
+  <text x="275" y="108" font-size="9" fill="white" text-anchor="middle">Chunk 1</text>
+  <!-- overlap hatch -->
+  <rect x="300" y="78" width="20" height="50" rx="0" fill="#4299E1" opacity="0.6"/>
+  <text x="310" y="100" font-size="7" fill="white" text-anchor="middle" writing-mode="tb">OVR</text>
+
+  <rect x="310" y="78" width="70" height="50" rx="4" fill="#2B6CB0" opacity="0.85"/>
+  <text x="345" y="108" font-size="9" fill="white" text-anchor="middle">Chunk 2</text>
+  <rect x="370" y="78" width="20" height="50" rx="0" fill="#4299E1" opacity="0.6"/>
+
+  <rect x="380" y="78" width="70" height="50" rx="4" fill="#2B6CB0" opacity="0.85"/>
+  <text x="415" y="108" font-size="9" fill="white" text-anchor="middle">Chunk 3</text>
+  <rect x="440" y="78" width="20" height="50" rx="0" fill="#4299E1" opacity="0.6"/>
+
+  <rect x="450" y="78" width="70" height="50" rx="4" fill="#2B6CB0" opacity="0.85"/>
+  <text x="485" y="108" font-size="9" fill="white" text-anchor="middle">Chunk 4</text>
+
+  <!-- overlap arrows -->
+  <text x="310" y="142" font-size="8" fill="#2B6CB0" text-anchor="middle">← overlap →</text>
+
+  <!-- Key property -->
+  <text x="710" y="96" font-size="9" fill="#374151" text-anchor="middle">Uniform size, predictable.</text>
+  <text x="710" y="110" font-size="9" fill="#374151" text-anchor="middle">May split sentences.</text>
+  <text x="710" y="124" font-size="9" fill="#E53E3E" text-anchor="middle">Best for: uniform docs</text>
+
+  <!-- ==================== ROW 2: Sentence ==================== -->
+  <rect x="20" y="148" width="760" height="72" rx="6" fill="#F0FFF4" stroke="#C6F6D5" stroke-width="1"/>
+  <text x="120" y="174" font-size="12" fill="#276749" font-weight="bold" text-anchor="middle">2. Sentence</text>
+  <text x="120" y="190" font-size="9" fill="#4A5568" text-anchor="middle">Split on "." "!" "?"</text>
+  <text x="120" y="204" font-size="9" fill="#4A5568" text-anchor="middle">n_sentences=3</text>
+
+  <!-- Sentence blocks of varying width -->
+  <rect x="240" y="160" width="55" height="40" rx="4" fill="#276749" opacity="0.8"/>
+  <text x="267" y="184" font-size="8" fill="white" text-anchor="middle">S1. Hello.</text>
+
+  <text x="300" y="184" font-size="11" fill="#276749">·</text>
+
+  <rect x="308" y="160" width="85" height="40" rx="4" fill="#276749" opacity="0.8"/>
+  <text x="350" y="178" font-size="8" fill="white" text-anchor="middle">S2. The model</text>
+  <text x="350" y="192" font-size="8" fill="white" text-anchor="middle">predicts tokens.</text>
+
+  <text x="398" y="184" font-size="11" fill="#276749">·</text>
+
+  <rect x="406" y="160" width="65" height="40" rx="4" fill="#276749" opacity="0.8"/>
+  <text x="438" y="178" font-size="8" fill="white" text-anchor="middle">S3. Each</text>
+  <text x="438" y="192" font-size="8" fill="white" text-anchor="middle">step counts.</text>
+
+  <text x="476" y="184" font-size="11" fill="#276749">·</text>
+
+  <rect x="484" y="160" width="50" height="40" rx="4" fill="#38A169" opacity="0.7"/>
+  <text x="509" y="178" font-size="8" fill="white" text-anchor="middle">S4. New</text>
+  <text x="509" y="192" font-size="8" fill="white" text-anchor="middle">chunk.</text>
+
+  <text x="710" y="176" font-size="9" fill="#374151" text-anchor="middle">Preserves sentence</text>
+  <text x="710" y="190" font-size="9" fill="#374151" text-anchor="middle">boundaries. Variable size.</text>
+  <text x="710" y="204" font-size="9" fill="#E53E3E" text-anchor="middle">Best for: prose, articles</text>
+
+  <!-- ==================== ROW 3: Recursive ==================== -->
+  <rect x="20" y="228" width="760" height="72" rx="6" fill="#FFF5F5" stroke="#FED7D7" stroke-width="1"/>
+  <text x="120" y="254" font-size="12" fill="#C53030" font-weight="bold" text-anchor="middle">3. Recursive</text>
+  <text x="120" y="270" font-size="9" fill="#4A5568" text-anchor="middle">Separators: \n\n, \n, " "</text>
+  <text x="120" y="284" font-size="9" fill="#4A5568" text-anchor="middle">Hierarchical splits</text>
+
+  <!-- Hierarchical blocks -->
+  <rect x="240" y="238" width="300" height="52" rx="4" fill="#FC8181" opacity="0.3" stroke="#FC8181" stroke-width="1.5"/>
+  <text x="390" y="258" font-size="8" fill="#C53030" text-anchor="middle">Paragraph (split on \n\n)</text>
+
+  <rect x="248" y="248" width="130" height="34" rx="3" fill="#F56565" opacity="0.5"/>
+  <text x="313" y="268" font-size="8" fill="white" text-anchor="middle">Sentence block A (split \n)</text>
+
+  <rect x="386" y="248" width="145" height="34" rx="3" fill="#F56565" opacity="0.5"/>
+  <text x="458" y="262" font-size="8" fill="white" text-anchor="middle">Sentence block B</text>
+  <text x="458" y="274" font-size="8" fill="white" text-anchor="middle">(split \n)</text>
+
+  <!-- small word-level sub-chunks shown as tiny rects -->
+  <rect x="256" y="254" width="28" height="20" rx="2" fill="#E53E3E" opacity="0.7"/>
+  <text x="270" y="268" font-size="7" fill="white" text-anchor="middle">w1 w2</text>
+  <rect x="290" y="254" width="28" height="20" rx="2" fill="#E53E3E" opacity="0.7"/>
+  <text x="304" y="268" font-size="7" fill="white" text-anchor="middle">w3 w4</text>
+  <rect x="324" y="254" width="28" height="20" rx="2" fill="#E53E3E" opacity="0.7"/>
+  <text x="338" y="268" font-size="7" fill="white" text-anchor="middle">w5 w6</text>
+
+  <text x="710" y="256" font-size="9" fill="#374151" text-anchor="middle">Tries large separators</text>
+  <text x="710" y="270" font-size="9" fill="#374151" text-anchor="middle">first; falls back smaller.</text>
+  <text x="710" y="284" font-size="9" fill="#E53E3E" text-anchor="middle">Best for: code, markdown</text>
+
+  <!-- ==================== ROW 4: Semantic ==================== -->
+  <rect x="20" y="308" width="760" height="72" rx="6" fill="#FFFFF0" stroke="#FEFCBF" stroke-width="1"/>
+  <text x="120" y="334" font-size="12" fill="#975A16" font-weight="bold" text-anchor="middle">4. Semantic</text>
+  <text x="120" y="350" font-size="9" fill="#4A5568" text-anchor="middle">Cosine similarity</text>
+  <text x="120" y="364" font-size="9" fill="#4A5568" text-anchor="middle">threshold-based split</text>
+
+  <!-- Semantic variable-size blocks with topic boundary markers -->
+  <rect x="240" y="318" width="90" height="52" rx="4" fill="#D69E2E" opacity="0.75"/>
+  <text x="285" y="338" font-size="8" fill="white" text-anchor="middle">Topic A</text>
+  <text x="285" y="350" font-size="8" fill="white" text-anchor="middle">"Neural nets"</text>
+  <text x="285" y="362" font-size="8" fill="white" text-anchor="middle">high cohesion</text>
+
+  <!-- Topic boundary marker -->
+  <line x1="334" y1="314" x2="334" y2="374" stroke="#E53E3E" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="334" y="312" font-size="8" fill="#E53E3E" text-anchor="middle">⚡ boundary</text>
+
+  <rect x="338" y="318" width="130" height="52" rx="4" fill="#ED8936" opacity="0.75"/>
+  <text x="403" y="338" font-size="8" fill="white" text-anchor="middle">Topic B (longer)</text>
+  <text x="403" y="350" font-size="8" fill="white" text-anchor="middle">"Attention mechanism"</text>
+  <text x="403" y="362" font-size="8" fill="white" text-anchor="middle">dense, many sentences</text>
+
+  <!-- Boundary -->
+  <line x1="472" y1="314" x2="472" y2="374" stroke="#E53E3E" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="472" y="312" font-size="8" fill="#E53E3E" text-anchor="middle">⚡ boundary</text>
+
+  <rect x="476" y="318" width="60" height="52" rx="4" fill="#D69E2E" opacity="0.75"/>
+  <text x="506" y="344" font-size="8" fill="white" text-anchor="middle">Topic C</text>
+  <text x="506" y="356" font-size="8" fill="white" text-anchor="middle">"Results"</text>
+
+  <text x="710" y="336" font-size="9" fill="#374151" text-anchor="middle">Variable size, topic-aware.</text>
+  <text x="710" y="350" font-size="9" fill="#374151" text-anchor="middle">Higher quality, slower.</text>
+  <text x="710" y="364" font-size="9" fill="#E53E3E" text-anchor="middle">Best for: mixed-topic docs</text>
+
+  <!-- ==================== ROW 5: Small-to-Big ==================== -->
+  <rect x="20" y="388" width="760" height="82" rx="6" fill="#F5F3FF" stroke="#E9D8FD" stroke-width="1"/>
+  <text x="120" y="414" font-size="12" fill="#553C9A" font-weight="bold" text-anchor="middle">5. Small-to-Big</text>
+  <text x="120" y="430" font-size="9" fill="#4A5568" text-anchor="middle">(Parent-Document)</text>
+  <text x="120" y="446" font-size="9" fill="#4A5568" text-anchor="middle">Retrieve small,</text>
+  <text x="120" y="460" font-size="9" fill="#4A5568" text-anchor="middle">return parent</text>
+
+  <!-- Large parent block -->
+  <rect x="240" y="398" width="310" height="62" rx="6" fill="#805AD5" opacity="0.2" stroke="#805AD5" stroke-width="2"/>
+  <text x="395" y="415" font-size="9" fill="#553C9A" text-anchor="middle" font-weight="bold">Parent Chunk (full context window)</text>
+
+  <!-- Small child chunks inside -->
+  <rect x="252" y="424" width="62" height="28" rx="3" fill="#6B46C1" opacity="0.7"/>
+  <text x="283" y="442" font-size="8" fill="white" text-anchor="middle">Child 1</text>
+
+  <rect x="322" y="424" width="62" height="28" rx="3" fill="#6B46C1" opacity="0.7"/>
+  <text x="353" y="442" font-size="8" fill="white" text-anchor="middle">Child 2</text>
+
+  <rect x="392" y="424" width="62" height="28" rx="3" fill="#805AD5" opacity="0.9" stroke="#9F7AEA" stroke-width="2"/>
+  <text x="423" y="438" font-size="8" fill="white" text-anchor="middle" font-weight="bold">Child 3</text>
+  <text x="423" y="448" font-size="7" fill="#E9D8FD" text-anchor="middle">← MATCHED</text>
+
+  <rect x="462" y="424" width="62" height="28" rx="3" fill="#6B46C1" opacity="0.7"/>
+  <text x="493" y="442" font-size="8" fill="white" text-anchor="middle">Child 4</text>
+
+  <!-- Arrow showing: matched child → return parent -->
+  <line x1="423" y1="396" x2="423" y2="380" stroke="#553C9A" stroke-width="1.5"/>
+  <line x1="423" y1="380" x2="580" y2="380" stroke="#553C9A" stroke-width="1.5"/>
+  <polygon points="578,375 588,380 578,385" fill="#553C9A"/>
+  <text x="620" y="377" font-size="8" fill="#553C9A">Return</text>
+  <text x="620" y="388" font-size="8" fill="#553C9A">parent!</text>
+
+  <text x="710" y="416" font-size="9" fill="#374151" text-anchor="middle">Embed small chunks,</text>
+  <text x="710" y="430" font-size="9" fill="#374151" text-anchor="middle">return larger parents.</text>
+  <text x="710" y="444" font-size="9" fill="#374151" text-anchor="middle">Precision + context.</text>
+  <text x="710" y="458" font-size="9" fill="#E53E3E" text-anchor="middle">Best for: long documents</text>
+
+  <!-- Bottom caption -->
+  <text x="400" y="492" font-size="9" fill="#9CA3AF" text-anchor="middle">Figure 6.3-B: Chunking Strategies — each row shows a different split approach with visual cues</text>
+</svg>

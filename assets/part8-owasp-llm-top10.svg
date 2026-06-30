@@ -1,0 +1,104 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- White background -->
+  <rect width="800" height="600" fill="white"/>
+
+  <!-- Title -->
+  <text x="400" y="30" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">OWASP Top 10 for LLM Applications (2025)</text>
+  <text x="400" y="50" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#777">Risk severity: critical (red) &#x2192; high (orange) &#x2192; medium (amber)</text>
+
+  <!-- Column headers -->
+  <text x="15" y="75" font-family="sans-serif" font-size="10" font-weight="bold" fill="#555">Rank</text>
+  <text x="65" y="75" font-family="sans-serif" font-size="10" font-weight="bold" fill="#555">Vulnerability</text>
+  <text x="380" y="75" font-family="sans-serif" font-size="10" font-weight="bold" fill="#555">Risk Score</text>
+  <line x1="10" y1="80" x2="790" y2="80" stroke="#ccc" stroke-width="1"/>
+
+  <!-- Row height = 46, start y = 88 -->
+  <!-- LLM01: Prompt Injection  -->
+  <rect x="10" y="88" width="770" height="42" rx="4" fill="#fff5f5"/>
+  <text x="20" y="113" font-family="sans-serif" font-size="12" font-weight="bold" fill="#c0392b">LLM01</text>
+  <text x="80" y="113" font-family="sans-serif" font-size="12" fill="#222">Prompt Injection</text>
+  <rect x="380" y="95" width="360" height="22" rx="4" fill="#c0392b"/>
+  <text x="750" y="111" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="end" fill="#c0392b">90%</text>
+
+  <!-- LLM02 -->
+  <rect x="10" y="134" width="770" height="42" rx="4" fill="#fff8f8"/>
+  <text x="20" y="159" font-family="sans-serif" font-size="12" font-weight="bold" fill="#c0392b">LLM02</text>
+  <text x="80" y="159" font-family="sans-serif" font-size="12" fill="#222">Insecure Output Handling</text>
+  <rect x="380" y="141" width="320" height="22" rx="4" fill="#c0392b"/>
+  <text x="710" y="157" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="end" fill="#c0392b">80%</text>
+
+  <!-- LLM03 -->
+  <rect x="10" y="180" width="770" height="42" rx="4" fill="#fff5f5"/>
+  <text x="20" y="205" font-family="sans-serif" font-size="12" font-weight="bold" fill="#c0392b">LLM03</text>
+  <text x="80" y="205" font-family="sans-serif" font-size="12" fill="#222">Training Data Poisoning</text>
+  <rect x="380" y="187" width="280" height="22" rx="4" fill="#c0392b"/>
+  <text x="670" y="203" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="end" fill="#c0392b">70%</text>
+
+  <!-- LLM04 -->
+  <rect x="10" y="226" width="770" height="42" rx="4" fill="#fff8f0"/>
+  <text x="20" y="251" font-family="sans-serif" font-size="12" font-weight="bold" fill="#e67e22">LLM04</text>
+  <text x="80" y="251" font-family="sans-serif" font-size="12" fill="#222">Model Denial of Service</text>
+  <rect x="380" y="233" width="256" height="22" rx="4" fill="#e67e22"/>
+  <text x="646" y="249" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="end" fill="#e67e22">64%</text>
+
+  <!-- LLM05 -->
+  <rect x="10" y="272" width="770" height="42" rx="4" fill="#fff5ee"/>
+  <text x="20" y="297" font-family="sans-serif" font-size="12" font-weight="bold" fill="#e67e22">LLM05</text>
+  <text x="80" y="297" font-family="sans-serif" font-size="12" fill="#222">Supply Chain Vulnerabilities</text>
+  <rect x="380" y="279" width="232" height="22" rx="4" fill="#e67e22"/>
+  <text x="622" y="295" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="end" fill="#e67e22">58%</text>
+
+  <!-- LLM06 -->
+  <rect x="10" y="318" width="770" height="42" rx="4" fill="#fff8f0"/>
+  <text x="20" y="343" font-family="sans-serif" font-size="12" font-weight="bold" fill="#e67e22">LLM06</text>
+  <text x="80" y="343" font-family="sans-serif" font-size="12" fill="#222">Sensitive Information Disclosure</text>
+  <rect x="380" y="325" width="208" height="22" rx="4" fill="#e67e22"/>
+  <text x="598" y="341" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="end" fill="#e67e22">52%</text>
+
+  <!-- LLM07 -->
+  <rect x="10" y="364" width="770" height="42" rx="4" fill="#fffbf0"/>
+  <text x="20" y="389" font-family="sans-serif" font-size="12" font-weight="bold" fill="#f39c12">LLM07</text>
+  <text x="80" y="389" font-family="sans-serif" font-size="12" fill="#222">Insecure Plugin Design</text>
+  <rect x="380" y="371" width="184" height="22" rx="4" fill="#f39c12"/>
+  <text x="574" y="387" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="end" fill="#f39c12">46%</text>
+
+  <!-- LLM08 -->
+  <rect x="10" y="410" width="770" height="42" rx="4" fill="#fffdf2"/>
+  <text x="20" y="435" font-family="sans-serif" font-size="12" font-weight="bold" fill="#f39c12">LLM08</text>
+  <text x="80" y="435" font-family="sans-serif" font-size="12" fill="#222">Excessive Agency</text>
+  <rect x="380" y="417" width="168" height="22" rx="4" fill="#f39c12"/>
+  <text x="558" y="433" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="end" fill="#f39c12">42%</text>
+
+  <!-- LLM09 -->
+  <rect x="10" y="456" width="770" height="42" rx="4" fill="#fffbf0"/>
+  <text x="20" y="481" font-family="sans-serif" font-size="12" font-weight="bold" fill="#f39c12">LLM09</text>
+  <text x="80" y="481" font-family="sans-serif" font-size="12" fill="#222">Overreliance</text>
+  <rect x="380" y="463" width="152" height="22" rx="4" fill="#f39c12"/>
+  <text x="542" y="479" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="end" fill="#f39c12">38%</text>
+
+  <!-- LLM10 -->
+  <rect x="10" y="502" width="770" height="42" rx="4" fill="#fffdf5"/>
+  <text x="20" y="527" font-family="sans-serif" font-size="12" font-weight="bold" fill="#f39c12">LLM10</text>
+  <text x="80" y="527" font-family="sans-serif" font-size="12" fill="#222">Model Theft</text>
+  <rect x="380" y="509" width="160" height="22" rx="4" fill="#f39c12"/>
+  <text x="550" y="525" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="end" fill="#f39c12">40%</text>
+
+  <!-- Bottom border -->
+  <line x1="10" y1="550" x2="790" y2="550" stroke="#ccc" stroke-width="1"/>
+
+  <!-- Legend -->
+  <rect x="10" y="560" width="14" height="12" fill="#c0392b"/>
+  <text x="30" y="571" font-family="sans-serif" font-size="10" fill="#555">Critical (LLM01-03)</text>
+  <rect x="165" y="560" width="14" height="12" fill="#e67e22"/>
+  <text x="185" y="571" font-family="sans-serif" font-size="10" fill="#555">High (LLM04-06)</text>
+  <rect x="310" y="560" width="14" height="12" fill="#f39c12"/>
+  <text x="330" y="571" font-family="sans-serif" font-size="10" fill="#555">Medium (LLM07-10)</text>
+  <text x="790" y="571" font-family="sans-serif" font-size="9" text-anchor="end" fill="#aaa">Source: OWASP LLM AI Security Top 10, 2025</text>
+
+  <!-- Scale labels -->
+  <text x="380" y="82" font-family="sans-serif" font-size="9" fill="#aaa">0%</text>
+  <text x="570" y="82" font-family="sans-serif" font-size="9" text-anchor="middle" fill="#aaa">50%</text>
+  <text x="760" y="82" font-family="sans-serif" font-size="9" text-anchor="end" fill="#aaa">100%</text>
+  <line x1="380" y1="84" x2="760" y2="84" stroke="#eee" stroke-width="1"/>
+  <line x1="570" y1="84" x2="570" y2="550" stroke="#eee" stroke-width="1" stroke-dasharray="3,3"/>
+</svg>

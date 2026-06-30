@@ -1,0 +1,145 @@
+<svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="900" height="400" fill="#ffffff"/>
+  <!-- Title -->
+  <text x="450" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">MLOps CI/CD Pipeline for LLM Applications</text>
+
+  <!-- Step 1: Code Commit -->
+  <rect x="20" y="60" width="110" height="56" rx="8" fill="#4a90d9" stroke="#2c5f8a" stroke-width="1.5"/>
+  <text x="75" y="83" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Code Commit</text>
+  <text x="75" y="99" text-anchor="middle" font-size="9" fill="#dce8f7">git push / PR</text>
+  <text x="75" y="112" text-anchor="middle" font-size="9" fill="#dce8f7">+ prompt change</text>
+
+  <!-- Arrow 1-->
+  <line x1="130" y1="88" x2="155" y2="88" stroke="#555" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 2: Unit Tests -->
+  <rect x="155" y="60" width="110" height="56" rx="8" fill="#4a90d9" stroke="#2c5f8a" stroke-width="1.5"/>
+  <text x="210" y="83" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Unit Tests</text>
+  <text x="210" y="99" text-anchor="middle" font-size="9" fill="#dce8f7">lint · type check</text>
+  <text x="210" y="112" text-anchor="middle" font-size="9" fill="#dce8f7">schema · smoke</text>
+
+  <!-- Arrow 2 -->
+  <line x1="265" y1="88" x2="290" y2="88" stroke="#555" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 3: Eval Gate -->
+  <!-- Diamond shape -->
+  <polygon points="345,58 400,88 345,118 290,88" fill="#f0a500" stroke="#b07800" stroke-width="1.5"/>
+  <text x="345" y="84" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a2e">Eval</text>
+  <text x="345" y="97" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a2e">Gate</text>
+
+  <!-- Fail arrow down -->
+  <line x1="345" y1="118" x2="345" y2="155" stroke="#e53e3e" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="352" y="142" font-size="9" fill="#e53e3e">FAIL</text>
+  <!-- Fail box -->
+  <rect x="285" y="155" width="120" height="44" rx="6" fill="#fff0f0" stroke="#e53e3e" stroke-width="1.5"/>
+  <text x="345" y="173" text-anchor="middle" font-size="10" font-weight="bold" fill="#c53030">Block &amp; Notify</text>
+  <text x="345" y="189" text-anchor="middle" font-size="9" fill="#c53030">regression alert</text>
+
+  <!-- Pass arrow right -->
+  <line x1="400" y1="88" x2="430" y2="88" stroke="#38a169" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="413" y="82" font-size="9" fill="#38a169">PASS</text>
+
+  <!-- Step 4: Model Registry -->
+  <rect x="430" y="60" width="115" height="56" rx="8" fill="#6b46c1" stroke="#44337a" stroke-width="1.5"/>
+  <text x="487" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Model Registry</text>
+  <text x="487" y="96" text-anchor="middle" font-size="9" fill="#e9d8fd">tag · lineage</text>
+  <text x="487" y="110" text-anchor="middle" font-size="9" fill="#e9d8fd">metadata store</text>
+
+  <!-- Arrow 4 -->
+  <line x1="545" y1="88" x2="570" y2="88" stroke="#555" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 5: Staging -->
+  <rect x="570" y="60" width="100" height="56" rx="8" fill="#2f855a" stroke="#1c5235" stroke-width="1.5"/>
+  <text x="620" y="83" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Staging</text>
+  <text x="620" y="99" text-anchor="middle" font-size="9" fill="#c6f6d5">integration tests</text>
+  <text x="620" y="112" text-anchor="middle" font-size="9" fill="#c6f6d5">shadow mode</text>
+
+  <!-- Arrow 5 -->
+  <line x1="670" y1="88" x2="695" y2="88" stroke="#555" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 6: Canary -->
+  <rect x="695" y="60" width="100" height="56" rx="8" fill="#c05621" stroke="#7b3a15" stroke-width="1.5"/>
+  <text x="745" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Canary</text>
+  <text x="745" y="96" text-anchor="middle" font-size="9" fill="#feebc8">1%→5%→10%</text>
+  <text x="745" y="110" text-anchor="middle" font-size="9" fill="#feebc8">→50%→100%</text>
+
+  <!-- Arrow 6 -->
+  <line x1="795" y1="88" x2="820" y2="88" stroke="#555" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 7: Production -->
+  <rect x="820" y="60" width="65" height="56" rx="8" fill="#1a1a2e" stroke="#555" stroke-width="1.5"/>
+  <text x="852" y="83" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Prod</text>
+  <text x="852" y="99" text-anchor="middle" font-size="9" fill="#aaa">100% traffic</text>
+  <text x="852" y="112" text-anchor="middle" font-size="9" fill="#aaa">live</text>
+
+  <!-- Monitoring feedback loop: Prod → bottom → back to Code Commit -->
+  <!-- Down from Prod -->
+  <line x1="852" y1="116" x2="852" y2="260" stroke="#888" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <!-- Across bottom -->
+  <line x1="852" y1="260" x2="75" y2="260" stroke="#888" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <!-- Up to Code Commit -->
+  <line x1="75" y1="260" x2="75" y2="116" stroke="#888" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrGray)"/>
+  <!-- Monitoring label -->
+  <rect x="330" y="268" width="240" height="30" rx="6" fill="#f7f7f7" stroke="#ccc" stroke-width="1"/>
+  <text x="450" y="285" text-anchor="middle" font-size="10" fill="#555">Monitoring feedback loop</text>
+  <text x="450" y="296" text-anchor="middle" font-size="9" fill="#888">latency · error rate · drift → retrain trigger</text>
+
+  <!-- Monitoring box below production -->
+  <rect x="695" y="155" width="190" height="80" rx="8" fill="#fff8e1" stroke="#f0a500" stroke-width="1.5"/>
+  <text x="790" y="174" text-anchor="middle" font-size="11" font-weight="bold" fill="#7b3a15">Monitoring &amp; Observability</text>
+  <text x="790" y="191" text-anchor="middle" font-size="9" fill="#555">Latency p50/p95/p99</text>
+  <text x="790" y="205" text-anchor="middle" font-size="9" fill="#555">Token usage · Cost / request</text>
+  <text x="790" y="219" text-anchor="middle" font-size="9" fill="#555">Data drift (PSI) · LLM eval scores</text>
+  <!-- Dashed arrow from Prod down to Monitoring -->
+  <line x1="852" y1="116" x2="852" y2="155" stroke="#f0a500" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrOrange)"/>
+
+  <!-- Rollback arrow from Canary back to Staging -->
+  <path d="M745,116 Q745,145 680,145 Q640,145 640,116" fill="none" stroke="#e53e3e" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrRed2)"/>
+  <text x="695" y="158" text-anchor="middle" font-size="8" fill="#e53e3e">auto-rollback</text>
+
+  <!-- ZeRO stages legend / key -->
+  <rect x="20" y="310" width="860" height="72" rx="6" fill="#f9f9f9" stroke="#ddd" stroke-width="1"/>
+  <text x="450" y="326" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">Pipeline Stages</text>
+  <!-- Legend items -->
+  <rect x="35" y="335" width="14" height="14" rx="2" fill="#4a90d9"/>
+  <text x="54" y="346" font-size="9" fill="#333">Dev &amp; Test</text>
+  <rect x="130" y="335" width="14" height="14" rx="2" fill="#f0a500"/>
+  <text x="149" y="346" font-size="9" fill="#333">Decision Gate</text>
+  <rect x="240" y="335" width="14" height="14" rx="2" fill="#e53e3e"/>
+  <text x="259" y="346" font-size="9" fill="#333">Failure / Rollback</text>
+  <rect x="370" y="335" width="14" height="14" rx="2" fill="#6b46c1"/>
+  <text x="389" y="346" font-size="9" fill="#333">Registry</text>
+  <rect x="450" y="335" width="14" height="14" rx="2" fill="#2f855a"/>
+  <text x="469" y="346" font-size="9" fill="#333">Staging</text>
+  <rect x="530" y="335" width="14" height="14" rx="2" fill="#c05621"/>
+  <text x="549" y="346" font-size="9" fill="#333">Canary Rollout</text>
+  <rect x="645" y="335" width="14" height="14" rx="2" fill="#1a1a2e"/>
+  <text x="664" y="346" font-size="9" fill="#333">Production</text>
+  <rect x="730" y="335" width="14" height="14" rx="2" fill="#fff8e1" stroke="#f0a500" stroke-width="1"/>
+  <text x="749" y="346" font-size="9" fill="#333">Monitoring</text>
+
+  <text x="450" y="368" text-anchor="middle" font-size="8" fill="#888">Dashed lines = feedback / rollback paths. Eval gate uses paired t-test or McNemar's test to block regressions.</text>
+  <text x="450" y="379" text-anchor="middle" font-size="8" fill="#888">LLM-specific: prompt versions are hashed and tracked; evals run against golden datasets in CI.</text>
+
+  <!-- Arrowhead markers -->
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#555"/>
+    </marker>
+    <marker id="arrRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#e53e3e"/>
+    </marker>
+    <marker id="arrRed2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#e53e3e"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#38a169"/>
+    </marker>
+    <marker id="arrGray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#888"/>
+    </marker>
+    <marker id="arrOrange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#f0a500"/>
+    </marker>
+  </defs>
+</svg>

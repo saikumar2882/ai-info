@@ -1,0 +1,176 @@
+<svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="800" height="560" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">Rate Limiting Algorithms Compared</text>
+  <text x="400" y="48" text-anchor="middle" font-size="11" fill="#6b7280">Each row shows arriving requests (gray) and gateway decision: allowed (green) or rejected (red)</text>
+
+  <!-- ===== Shared time axis labels ===== -->
+  <text x="155" y="68" text-anchor="middle" font-size="10" fill="#9ca3af">t=0</text>
+  <text x="255" y="68" text-anchor="middle" font-size="10" fill="#9ca3af">t=1s</text>
+  <text x="355" y="68" text-anchor="middle" font-size="10" fill="#9ca3af">t=2s</text>
+  <text x="455" y="68" text-anchor="middle" font-size="10" fill="#9ca3af">t=3s</text>
+  <text x="555" y="68" text-anchor="middle" font-size="10" fill="#9ca3af">t=4s</text>
+  <text x="655" y="68" text-anchor="middle" font-size="10" fill="#9ca3af">t=5s</text>
+
+  <!-- ===== ROW 1: Token Bucket ===== -->
+  <rect x="10" y="75" width="780" height="100" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="20" y="95" font-size="13" font-weight="bold" fill="#14532d">1. Token Bucket</text>
+  <text x="20" y="112" font-size="10" fill="#166534">Bucket capacity B=5 tokens, refill rate r=2/s. Requests arrive in a burst then steady.</text>
+
+  <!-- Timeline baseline -->
+  <line x1="145" y1="148" x2="770" y2="148" stroke="#d1fae5" stroke-width="1.5"/>
+
+  <!-- Bucket fill indicator bar -->
+  <rect x="145" y="140" width="625" height="8" rx="3" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+  <text x="140" y="148" text-anchor="end" font-size="9" fill="#166534">bucket</text>
+
+  <!-- Requests (arriving bars) + allowed/rejected -->
+  <!-- t=0: 3 requests arrive, bucket=5, allow all, bucket=2 -->
+  <rect x="150" y="118" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="168" y="118" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="186" y="118" width="14" height="28" rx="2" fill="#22c55e"/>
+  <text x="175" y="114" text-anchor="middle" font-size="9" fill="#166534">allow ×3</text>
+
+  <!-- t=0.5: 4 more, bucket~=3, allow 3, reject 1 -->
+  <rect x="210" y="118" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="228" y="118" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="246" y="118" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="264" y="118" width="14" height="28" rx="2" fill="#ef4444"/>
+  <text x="237" y="114" text-anchor="middle" font-size="9" fill="#166534">allow×3</text>
+  <text x="271" y="114" text-anchor="middle" font-size="9" fill="#ef4444">rej</text>
+
+  <!-- t=2: bucket refilled, allow 2 -->
+  <rect x="360" y="118" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="378" y="118" width="14" height="28" rx="2" fill="#22c55e"/>
+  <text x="372" y="114" text-anchor="middle" font-size="9" fill="#166534">allow ×2</text>
+
+  <!-- t=3: steady, allow 1 -->
+  <rect x="460" y="118" width="14" height="28" rx="2" fill="#22c55e"/>
+  <text x="467" y="114" text-anchor="middle" font-size="9" fill="#166534">allow</text>
+
+  <!-- t=4: burst again, bucket ~=3, allow 2, reject 1 -->
+  <rect x="560" y="118" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="578" y="118" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="596" y="118" width="14" height="28" rx="2" fill="#ef4444"/>
+  <text x="578" y="114" text-anchor="middle" font-size="9" fill="#166534">allow×2</text>
+  <text x="603" y="114" text-anchor="middle" font-size="9" fill="#ef4444">rej</text>
+
+  <text x="760" y="130" font-size="9" fill="#166534" text-anchor="end">Burst OK up to B</text>
+
+  <!-- ===== ROW 2: Leaky Bucket ===== -->
+  <rect x="10" y="185" width="780" height="100" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="20" y="205" font-size="13" font-weight="bold" fill="#1e3a5f">2. Leaky Bucket</text>
+  <text x="20" y="222" font-size="10" fill="#1d4ed8">Queue capacity=4, drain rate=2 req/s. Excess requests overflow (rejected). Output is smooth.</text>
+
+  <line x1="145" y1="258" x2="770" y2="258" stroke="#bfdbfe" stroke-width="1.5"/>
+
+  <!-- Queue indicator -->
+  <rect x="145" y="250" width="625" height="8" rx="3" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+  <text x="140" y="258" text-anchor="end" font-size="9" fill="#1d4ed8">queue</text>
+
+  <!-- Burst arrives at t=0: 6 requests, queue capacity 4, reject 2 -->
+  <rect x="150" y="228" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="168" y="228" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="186" y="228" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="204" y="228" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="222" y="228" width="14" height="28" rx="2" fill="#ef4444"/>
+  <rect x="240" y="228" width="14" height="28" rx="2" fill="#ef4444"/>
+  <text x="195" y="224" text-anchor="middle" font-size="9" fill="#1d4ed8">queued ×4</text>
+  <text x="240" y="224" text-anchor="middle" font-size="9" fill="#ef4444">rej ×2</text>
+
+  <!-- Smooth output at t=1 and t=2 -->
+  <rect x="265" y="228" width="14" height="28" rx="2" fill="#86efac" stroke="#22c55e" stroke-width="1"/>
+  <rect x="315" y="228" width="14" height="28" rx="2" fill="#86efac" stroke="#22c55e" stroke-width="1"/>
+  <text x="290" y="224" text-anchor="middle" font-size="9" fill="#15803d">drain</text>
+
+  <rect x="360" y="228" width="14" height="28" rx="2" fill="#86efac" stroke="#22c55e" stroke-width="1"/>
+  <rect x="408" y="228" width="14" height="28" rx="2" fill="#86efac" stroke="#22c55e" stroke-width="1"/>
+  <text x="384" y="224" text-anchor="middle" font-size="9" fill="#15803d">drain</text>
+
+  <!-- New req at t=3 -->
+  <rect x="460" y="228" width="14" height="28" rx="2" fill="#22c55e"/>
+  <text x="467" y="224" text-anchor="middle" font-size="9" fill="#1d4ed8">q+drain</text>
+
+  <text x="760" y="240" font-size="9" fill="#1d4ed8" text-anchor="end">Smooth output</text>
+
+  <!-- ===== ROW 3: Sliding Window Counter ===== -->
+  <rect x="10" y="295" width="780" height="100" rx="6" fill="#fdf4ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="20" y="315" font-size="13" font-weight="bold" fill="#581c87">3. Sliding Window Counter</text>
+  <text x="20" y="332" font-size="10" fill="#7e22ce">Window=2s, limit=4 req. Rolling window slides with time — no reset boundary burst.</text>
+
+  <line x1="145" y1="368" x2="770" y2="368" stroke="#e9d5ff" stroke-width="1.5"/>
+
+  <!-- Window indicator bar (sliding) -->
+  <rect x="145" y="360" width="625" height="8" rx="3" fill="#f3e8ff" stroke="#c084fc" stroke-width="1"/>
+  <text x="140" y="368" text-anchor="end" font-size="9" fill="#7e22ce">window</text>
+
+  <!-- t=0..1: 4 requests, all allowed (window count=4) -->
+  <rect x="150" y="338" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="175" y="338" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="200" y="338" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="225" y="338" width="14" height="28" rx="2" fill="#22c55e"/>
+  <text x="188" y="334" text-anchor="middle" font-size="9" fill="#7e22ce">allow ×4</text>
+
+  <!-- t=1.5: 2 more, window still has 4, reject both -->
+  <rect x="290" y="338" width="14" height="28" rx="2" fill="#ef4444"/>
+  <rect x="308" y="338" width="14" height="28" rx="2" fill="#ef4444"/>
+  <text x="299" y="334" text-anchor="middle" font-size="9" fill="#ef4444">rej ×2</text>
+
+  <!-- t=2.2: oldest 2 requests slide out of window, 2 allowed -->
+  <rect x="380" y="338" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="398" y="338" width="14" height="28" rx="2" fill="#22c55e"/>
+  <text x="389" y="334" text-anchor="middle" font-size="9" fill="#7e22ce">allow ×2</text>
+
+  <!-- Sliding window visual annotation -->
+  <rect x="280" y="373" width="200" height="4" rx="2" fill="#a855f7" opacity="0.4"/>
+  <text x="380" y="387" text-anchor="middle" font-size="9" fill="#7e22ce">2-second rolling window</text>
+
+  <text x="760" y="350" font-size="9" fill="#7e22ce" text-anchor="end">No boundary spikes</text>
+
+  <!-- ===== ROW 4: Fixed Window Counter ===== -->
+  <rect x="10" y="405" width="780" height="100" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="20" y="425" font-size="13" font-weight="bold" fill="#7c2d12">4. Fixed Window Counter</text>
+  <text x="20" y="442" font-size="10" fill="#c2410c">Window=2s, limit=4 req. Hard reset every 2s — boundary burst problem visible at window edge.</text>
+
+  <line x1="145" y1="478" x2="770" y2="478" stroke="#fed7aa" stroke-width="1.5"/>
+
+  <!-- Window dividers -->
+  <line x1="355" y1="408" x2="355" y2="500" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="555" y1="408" x2="555" y2="500" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="255" y="465" text-anchor="middle" font-size="9" fill="#c2410c">Window 1 (t=0..2s)</text>
+  <text x="455" y="465" text-anchor="middle" font-size="9" fill="#c2410c">Window 2 (t=2..4s)</text>
+  <text x="660" y="465" text-anchor="middle" font-size="9" fill="#c2410c">Window 3</text>
+
+  <!-- Window 1: allow 4, reject rest -->
+  <rect x="150" y="448" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="168" y="448" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="186" y="448" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="204" y="448" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="222" y="448" width="14" height="28" rx="2" fill="#ef4444"/>
+  <rect x="240" y="448" width="14" height="28" rx="2" fill="#ef4444"/>
+  <text x="195" y="444" text-anchor="middle" font-size="9" fill="#c2410c">allow×4</text>
+
+  <!-- Boundary burst: at t=1.9 (end of W1) and t=2.1 (start of W2): 4+4=8 in 200ms -->
+  <rect x="330" y="448" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="360" y="448" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="378" y="448" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="396" y="448" width="14" height="28" rx="2" fill="#22c55e"/>
+  <text x="363" y="444" text-anchor="middle" font-size="9" fill="#ea580c">boundary burst!</text>
+
+  <!-- Window 3: normal -->
+  <rect x="560" y="448" width="14" height="28" rx="2" fill="#22c55e"/>
+  <rect x="578" y="448" width="14" height="28" rx="2" fill="#22c55e"/>
+
+  <text x="760" y="460" font-size="9" fill="#ea580c" text-anchor="end">Boundary spike risk</text>
+
+  <!-- ===== Legend ===== -->
+  <rect x="10" y="513" width="780" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="30" y="525" width="14" height="14" rx="2" fill="#22c55e"/>
+  <text x="50" y="537" font-size="10" fill="#374151">Allowed request</text>
+  <rect x="170" y="525" width="14" height="14" rx="2" fill="#ef4444"/>
+  <text x="190" y="537" font-size="10" fill="#374151">Rejected (429)</text>
+  <rect x="310" y="525" width="14" height="14" rx="2" fill="#86efac" stroke="#22c55e" stroke-width="1"/>
+  <text x="330" y="537" font-size="10" fill="#374151">Queued then drained (leaky bucket)</text>
+  <text x="560" y="537" font-size="10" fill="#374151">Vertical dashed line = window boundary</text>
+</svg>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+  <!-- White background -->
+  <rect width="600" height="340" fill="white"/>
+
+  <!-- Defs for gradient fills and markers -->
+  <defs>
+    <marker id="arrowGray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+    </marker>
+    <!-- Clip path for axes area -->
+    <clipPath id="plotArea">
+      <rect x="60" y="40" width="480" height="220"/>
+    </clipPath>
+  </defs>
+
+  <!-- Title -->
+  <text x="300" y="28" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e293b">KL Divergence: Asymmetric Distance Between Distributions</text>
+
+  <!-- Axes -->
+  <line x1="60" y1="260" x2="550" y2="260" stroke="#374151" stroke-width="1.8" marker-end="url(#arrowGray)"/>
+  <line x1="60" y1="40" x2="60" y2="262" stroke="#374151" stroke-width="1.8" marker-end="url(#arrowGray)"/>
+  <text x="305" y="282" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#374151">x</text>
+  <text x="20" y="155" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#374151" transform="rotate(-90,20,155)">density</text>
+
+  <!-- Shaded region between curves (approximate KL area) -->
+  <!-- p = N(0,1): center ~x=220 in pixel coords -->
+  <!-- q = N(1.5, 0.8): center ~x=310 -->
+  <!-- x mapping: pixel = 60 + (x_val - (-4)) * (480/10) = 60 + (x_val+4)*48 -->
+  <!-- p: mean=0, std=1 => x_val in [-3,3], peak at x=220, y_top=45 -->
+  <!-- q: mean=1.5, std=0.8 => x_val in [-0.9, 3.9], peak at x=310 -->
+  <!-- Gaussian: density at x_val = 1/(std*sqrt(2pi)) * exp(-(x_val-mean)^2 / (2*std^2)) -->
+  <!-- p peak: 1/(1*2.507)=0.399, scaled to height 180 => scale_p = 180/0.399 = 451 -->
+  <!-- q peak: 1/(0.8*2.507)=0.499, scaled => scale_q = 180/0.499 = 361 -->
+
+  <!-- Shaded area between curves (light orange fill) -->
+  <!-- Approximate as a polygon. We'll do a simplified fill region -->
+  <polygon
+    points="107,258 131,253 155,243 179,225 203,200 220,175 227,170 251,168 275,178 299,195 310,200 323,208 347,222 371,238 395,250 419,257 443,260"
+    fill="#fed7aa" opacity="0.5"/>
+
+  <!-- p curve: N(0,1), blue -->
+  <!-- pixel_x = 60 + (x_val+4)*48; pixel_y = 260 - density*scale_p -->
+  <!-- Sampling x_val from -3.5 to 5.0 -->
+  <polyline clip-path="url(#plotArea)"
+    points="
+      60,260
+      108,256
+      132,248
+      156,229
+      180,200
+      204,165
+      220,155
+      228,155
+      252,163
+      276,183
+      300,210
+      324,238
+      348,254
+      372,260
+      396,260
+      420,260
+      444,260
+      468,260
+      540,260
+    "
+    fill="none" stroke="#2563eb" stroke-width="2.5"/>
+
+  <!-- p fill (lightly) -->
+  <polygon clip-path="url(#plotArea)"
+    points="60,260 108,256 132,248 156,229 180,200 204,165 220,155 228,155 252,163 276,183 300,210 324,238 348,254 372,260"
+    fill="#bfdbfe" opacity="0.35"/>
+
+  <!-- q curve: N(1.5,0.8), orange -->
+  <!-- mean=1.5 => pixel_x_center = 60+(1.5+4)*48=60+264=324 -->
+  <!-- Gaussian points for q -->
+  <polyline clip-path="url(#plotArea)"
+    points="
+      156,260
+      180,256
+      204,247
+      228,232
+      252,213
+      276,196
+      300,183
+      324,175
+      340,175
+      348,178
+      372,192
+      396,214
+      420,238
+      444,254
+      468,260
+      492,260
+      516,260
+    "
+    fill="none" stroke="#ea580c" stroke-width="2.5"/>
+
+  <!-- q fill (lightly) -->
+  <polygon clip-path="url(#plotArea)"
+    points="156,260 180,256 204,247 228,232 252,213 276,196 300,183 324,175 340,175 348,178 372,192 396,214 420,238 444,254 468,260"
+    fill="#fed7aa" opacity="0.35"/>
+
+  <!-- Labels on curves -->
+  <text x="185" y="152" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8">p = N(0, 1)</text>
+  <text x="172" y="165" font-family="Arial, sans-serif" font-size="11" fill="#1d4ed8">true distribution p</text>
+
+  <text x="355" y="160" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#c2410c">q = N(1.5, 0.8)</text>
+  <text x="355" y="173" font-family="Arial, sans-serif" font-size="11" fill="#c2410c">model distribution q</text>
+
+  <!-- KL divergence shaded area label -->
+  <text x="255" y="230" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#92400e">KL divergence</text>
+  <text x="255" y="243" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#92400e">(shaded area)</text>
+
+  <!-- X-axis tick labels (approximate) -->
+  <text x="60" y="275" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#374151">-4</text>
+  <text x="108" y="275" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#374151">-3</text>
+  <text x="156" y="275" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#374151">-2</text>
+  <text x="204" y="275" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#374151">-1</text>
+  <text x="252" y="275" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#374151">0</text>
+  <text x="300" y="275" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#374151">1</text>
+  <text x="348" y="275" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#374151">2</text>
+  <text x="396" y="275" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#374151">3</text>
+  <text x="444" y="275" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#374151">4</text>
+  <text x="492" y="275" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#374151">5</text>
+
+  <!-- Asymmetry arrows and label at bottom -->
+  <rect x="90" y="296" width="420" height="32" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="300" y="316" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#92400e">KL(p||q) &#x2260; KL(q||p)  &#x2014; KL divergence is asymmetric</text>
+</svg>

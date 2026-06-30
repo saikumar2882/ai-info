@@ -1,0 +1,56 @@
+<svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="320" fill="#ffffff"/>
+  <text x="340" y="24" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#222">The Learning Problem — Generalization Gap</text>
+
+  <!-- Data distribution cloud -->
+  <ellipse cx="120" cy="165" rx="90" ry="60" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="120" y="155" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1b5e20">True</text>
+  <text x="120" y="171" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1b5e20">Distribution</text>
+  <text x="120" y="188" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2e7d32">p(x,y)</text>
+
+  <!-- Arrow: distribution to training data -->
+  <line x1="212" y1="155" x2="270" y2="135" stroke="#555" stroke-width="1.8"/>
+  <polygon points="270,135 261,132 263,142" fill="#555"/>
+  <text x="240" y="130" font-family="sans-serif" font-size="10" fill="#555">sample N</text>
+
+  <!-- Training set box -->
+  <rect x="272" y="90" width="140" height="90" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="342" y="112" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#bf360c">Training Set</text>
+  <text x="342" y="130" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#e65100">{(x₁,y₁),...,(xₙ,yₙ)}</text>
+  <text x="342" y="148" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#795548">fit f_θ to minimize</text>
+  <text x="342" y="165" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#795548">empirical risk (ERM)</text>
+
+  <!-- Arrow: train to model -->
+  <line x1="342" y1="182" x2="342" y2="218" stroke="#555" stroke-width="1.8"/>
+  <polygon points="342,218 337,210 347,210" fill="#555"/>
+
+  <!-- Model box -->
+  <rect x="272" y="220" width="140" height="60" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="342" y="244" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0d47a1">Model f_θ(x)</text>
+  <text x="342" y="262" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1565c0">θ* = argmin R_emp</text>
+
+  <!-- Arrow from distribution to test set -->
+  <line x1="212" y1="175" x2="270" y2="235" stroke="#555" stroke-width="1.8"/>
+  <polygon points="270,235 262,228 268,238" fill="#555"/>
+  <text x="235" y="240" font-family="sans-serif" font-size="10" fill="#555">sample M</text>
+
+  <!-- Test set box (separate sample) -->
+  <rect x="110" y="255" width="140" height="55" rx="6" fill="#fce4ec" stroke="#c62828" stroke-width="1.5"/>
+  <text x="180" y="277" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b71c1c">Test Set</text>
+  <text x="180" y="295" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#c62828">held-out, touched once</text>
+
+  <!-- Arrow: model to test evaluation -->
+  <line x1="272" y1="258" x2="252" y2="275" stroke="#555" stroke-width="1.8"/>
+  <polygon points="252,275 255,265 262,272" fill="#555"/>
+
+  <!-- Generalization gap -->
+  <rect x="460" y="100" width="210" height="160" rx="8" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="565" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#4a148c">Generalization Gap</text>
+  <text x="565" y="142" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6a1b9a">R_test - R_train</text>
+  <line x1="480" y1="155" x2="660" y2="155" stroke="#9c27b0" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <text x="565" y="172" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6a1b9a">Small gap = generalizes</text>
+  <text x="565" y="190" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#c62828">Large gap = overfit</text>
+  <text x="565" y="210" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2e7d32">High train &amp; test = underfit</text>
+  <text x="565" y="230" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1565c0">Controlled by regularization</text>
+  <text x="565" y="250" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1565c0">+ model complexity</text>
+</svg>

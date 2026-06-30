@@ -1,0 +1,91 @@
+<svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="340" fill="#ffffff"/>
+  <text x="350" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a2e">Supervised Fine-Tuning (SFT) Pipeline</text>
+
+  <!-- Data Curation box -->
+  <rect x="20" y="50" width="130" height="90" fill="#fef9e7" stroke="#f0c040" stroke-width="1.5" rx="5"/>
+  <text x="85" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#7d6000">Data</text>
+  <text x="85" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#7d6000">Curation</text>
+  <text x="85" y="103" text-anchor="middle" font-size="9" fill="#555">- instruction writing</text>
+  <text x="85" y="116" text-anchor="middle" font-size="9" fill="#555">- quality filtering</text>
+  <text x="85" y="129" text-anchor="middle" font-size="9" fill="#555">- deduplication</text>
+
+  <!-- Arrow -->
+  <line x1="152" y1="95" x2="178" y2="95" stroke="#555" stroke-width="2" marker-end="url(#sarrow)"/>
+
+  <!-- Chat Template box -->
+  <rect x="180" y="50" width="140" height="90" fill="#e8f4fd" stroke="#2e6da4" stroke-width="1.5" rx="5"/>
+  <text x="250" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a4a8a">Chat Template</text>
+  <text x="250" y="88" text-anchor="middle" font-size="9" fill="#333">&lt;|system|&gt; You are...</text>
+  <text x="250" y="101" text-anchor="middle" font-size="9" fill="#333">&lt;|user|&gt; {instruction}</text>
+  <text x="250" y="114" text-anchor="middle" font-size="9" fill="#27ae60">&lt;|assistant|&gt; {resp}</text>
+  <text x="250" y="128" text-anchor="middle" font-size="9" fill="#888">model-specific format</text>
+
+  <!-- Arrow -->
+  <line x1="322" y1="95" x2="348" y2="95" stroke="#555" stroke-width="2" marker-end="url(#sarrow)"/>
+
+  <!-- Loss Masking box -->
+  <rect x="350" y="50" width="140" height="90" fill="#fde9d9" stroke="#e07b39" stroke-width="1.5" rx="5"/>
+  <text x="420" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#8b3a00">Loss Masking</text>
+  <text x="420" y="88" text-anchor="middle" font-size="9" fill="#8b3a00">labels[prompt] = -100</text>
+  <text x="420" y="103" text-anchor="middle" font-size="9" fill="#555">only response tokens</text>
+  <text x="420" y="116" text-anchor="middle" font-size="9" fill="#555">contribute to CE loss</text>
+  <text x="420" y="129" text-anchor="middle" font-size="9" fill="#888">avoids "learning prompt"</text>
+
+  <!-- Arrow -->
+  <line x1="492" y1="95" x2="518" y2="95" stroke="#555" stroke-width="2" marker-end="url(#sarrow)"/>
+
+  <!-- Training box -->
+  <rect x="520" y="50" width="160" height="90" fill="#e8f8e8" stroke="#27ae60" stroke-width="1.5" rx="5"/>
+  <text x="600" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a6b35">Training</text>
+  <text x="600" y="88" text-anchor="middle" font-size="9" fill="#333">CE loss on response</text>
+  <text x="600" y="103" text-anchor="middle" font-size="9" fill="#333">AdamW + lr schedule</text>
+  <text x="600" y="116" text-anchor="middle" font-size="9" fill="#333">1-3 epochs typical</text>
+  <text x="600" y="129" text-anchor="middle" font-size="9" fill="#888">TRL SFTTrainer</text>
+
+  <!-- ===== Token label illustration ===== -->
+  <text x="350" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a2e">Loss Masking: Token-Level Labels</text>
+
+  <!-- Token sequence -->
+  <rect x="30" y="184" width="68" height="32" fill="#fef9e7" stroke="#f0c040" stroke-width="1.5" rx="3"/>
+  <text x="64" y="204" text-anchor="middle" font-size="10" fill="#7d6000">Explain RoPE</text>
+
+  <rect x="100" y="184" width="28" height="32" fill="#fef9e7" stroke="#f0c040" stroke-width="1.5" rx="3"/>
+  <text x="114" y="204" text-anchor="middle" font-size="10" fill="#7d6000">in</text>
+
+  <rect x="130" y="184" width="40" height="32" fill="#fef9e7" stroke="#f0c040" stroke-width="1.5" rx="3"/>
+  <text x="150" y="204" text-anchor="middle" font-size="10" fill="#7d6000">one...</text>
+
+  <!-- divider -->
+  <line x1="174" y1="180" x2="174" y2="222" stroke="#c0392b" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="174" y="175" text-anchor="middle" font-size="9" fill="#c0392b">prompt|response</text>
+
+  <rect x="176" y="184" width="40" height="32" fill="#e8f8e8" stroke="#27ae60" stroke-width="1.5" rx="3"/>
+  <text x="196" y="204" text-anchor="middle" font-size="10" fill="#27ae60">RoPE</text>
+
+  <rect x="218" y="184" width="50" height="32" fill="#e8f8e8" stroke="#27ae60" stroke-width="1.5" rx="3"/>
+  <text x="243" y="204" text-anchor="middle" font-size="10" fill="#27ae60">encodes</text>
+
+  <rect x="270" y="184" width="60" height="32" fill="#e8f8e8" stroke="#27ae60" stroke-width="1.5" rx="3"/>
+  <text x="300" y="204" text-anchor="middle" font-size="10" fill="#27ae60">position...</text>
+
+  <!-- Labels below -->
+  <text x="100" y="228" text-anchor="middle" font-size="9" fill="#c0392b">label = -100 (ignored)</text>
+  <text x="250" y="228" text-anchor="middle" font-size="9" fill="#27ae60">label = token_id (CE loss computed)</text>
+
+  <!-- Best practices box -->
+  <rect x="20" y="248" width="660" height="78" fill="#f0f4ff" stroke="#8899cc" stroke-width="1" rx="6"/>
+  <text x="350" y="268" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a2e">Key Quality Factors (LIMA principle: "less is more")</text>
+  <text x="175" y="288" text-anchor="middle" font-size="10" fill="#333">Diversity &gt; volume</text>
+  <text x="350" y="288" text-anchor="middle" font-size="10" fill="#333">Clear, detailed gold responses</text>
+  <text x="525" y="288" text-anchor="middle" font-size="10" fill="#333">No repetitive / boilerplate data</text>
+  <text x="175" y="308" text-anchor="middle" font-size="10" fill="#555">1K high-quality = better than 100K noisy</text>
+  <text x="350" y="308" text-anchor="middle" font-size="10" fill="#555">Cover failure modes explicitly</text>
+  <text x="525" y="308" text-anchor="middle" font-size="10" fill="#555">Match target domain &amp; style</text>
+
+  <defs>
+    <marker id="sarrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#555"/>
+    </marker>
+  </defs>
+</svg>

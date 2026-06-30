@@ -1,0 +1,114 @@
+<svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="380" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="350" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">Speculative Decoding: Draft + Verify Loop</text>
+
+  <!-- Phase labels on left -->
+  <text x="10" y="100" font-size="11" font-weight="bold" fill="#e67e22" transform="rotate(-90,10,100)">DRAFT</text>
+  <text x="10" y="260" font-size="11" font-weight="bold" fill="#2980b9" transform="rotate(-90,10,260)">VERIFY</text>
+
+  <!-- ========== DRAFT PHASE ========== -->
+  <!-- Draft model box -->
+  <rect x="50" y="55" width="130" height="60" rx="8" fill="#fef9e7" stroke="#e67e22" stroke-width="2"/>
+  <text x="115" y="81" text-anchor="middle" font-size="12" font-weight="bold" fill="#e67e22">Draft Model</text>
+  <text x="115" y="97" text-anchor="middle" font-size="10" fill="#7f8c8d">(small / fast)</text>
+  <text x="115" y="111" text-anchor="middle" font-size="9" fill="#7f8c8d">e.g. 7B param</text>
+
+  <!-- Arrow from draft model to tokens -->
+  <line x1="180" y1="85" x2="230" y2="85" stroke="#e67e22" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+  <!-- Draft tokens block -->
+  <rect x="230" y="60" width="300" height="50" rx="6" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="380" y="78" text-anchor="middle" font-size="11" font-weight="bold" fill="#d35400">Draft tokens (γ = 4)</text>
+
+  <!-- Individual token boxes -->
+  <rect x="240" y="82" width="52" height="22" rx="3" fill="#e67e22"/>
+  <text x="266" y="97" text-anchor="middle" font-size="10" fill="#fff">t̂₁</text>
+  <rect x="298" y="82" width="52" height="22" rx="3" fill="#e67e22"/>
+  <text x="324" y="97" text-anchor="middle" font-size="10" fill="#fff">t̂₂</text>
+  <rect x="356" y="82" width="52" height="22" rx="3" fill="#e67e22"/>
+  <text x="382" y="97" text-anchor="middle" font-size="10" fill="#fff">t̂₃</text>
+  <rect x="414" y="82" width="52" height="22" rx="3" fill="#e67e22"/>
+  <text x="440" y="97" text-anchor="middle" font-size="10" fill="#fff">t̂₄</text>
+
+  <!-- Label: sequential autoregressive -->
+  <text x="380" y="125" text-anchor="middle" font-size="9" fill="#95a5a6" font-style="italic">generated autoregressively (sequential)</text>
+
+  <!-- ========== VERIFY PHASE ========== -->
+  <!-- Target model box -->
+  <rect x="50" y="185" width="130" height="60" rx="8" fill="#eaf2ff" stroke="#2980b9" stroke-width="2"/>
+  <text x="115" y="211" text-anchor="middle" font-size="12" font-weight="bold" fill="#2980b9">Target Model</text>
+  <text x="115" y="227" text-anchor="middle" font-size="10" fill="#7f8c8d">(large / strong)</text>
+  <text x="115" y="241" text-anchor="middle" font-size="9" fill="#7f8c8d">e.g. 70B param</text>
+
+  <!-- Arrow: target sees all draft tokens at once -->
+  <line x1="180" y1="215" x2="230" y2="215" stroke="#2980b9" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Verify tokens block -->
+  <rect x="230" y="190" width="300" height="50" rx="6" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="380" y="207" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a5276">Parallel scoring (1 forward pass)</text>
+
+  <!-- Accept / reject tokens -->
+  <!-- t1: accept -->
+  <rect x="240" y="212" width="52" height="22" rx="3" fill="#27ae60"/>
+  <text x="266" y="227" text-anchor="middle" font-size="10" fill="#fff">t̂₁ ✓</text>
+  <!-- t2: accept -->
+  <rect x="298" y="212" width="52" height="22" rx="3" fill="#27ae60"/>
+  <text x="324" y="227" text-anchor="middle" font-size="10" fill="#fff">t̂₂ ✓</text>
+  <!-- t3: accept -->
+  <rect x="356" y="212" width="52" height="22" rx="3" fill="#27ae60"/>
+  <text x="382" y="227" text-anchor="middle" font-size="10" fill="#fff">t̂₃ ✓</text>
+  <!-- t4: reject -->
+  <rect x="414" y="212" width="52" height="22" rx="3" fill="#c0392b"/>
+  <text x="440" y="227" text-anchor="middle" font-size="10" fill="#fff">t̂₄ ✗</text>
+
+  <!-- Correction token from target -->
+  <rect x="470" y="212" width="55" height="22" rx="3" fill="#2980b9" stroke="#1a5276" stroke-width="1"/>
+  <text x="497" y="227" text-anchor="middle" font-size="10" fill="#fff">t₄* (fix)</text>
+  <line x1="466" y1="223" x2="472" y2="223" stroke="#1a5276" stroke-width="1.5" marker-end="url(#arrow-darkblue)"/>
+
+  <!-- Label: parallel verification note -->
+  <text x="380" y="255" text-anchor="middle" font-size="9" fill="#95a5a6" font-style="italic">all γ tokens scored in a single forward pass (parallel)</text>
+
+  <!-- ========== OUTCOME / LOOP ========== -->
+  <!-- Output: accepted tokens -->
+  <rect x="230" y="290" width="200" height="35" rx="6" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="330" y="311" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e8449">Output: t₁, t₂, t₃, t₄* (3+1 tokens)</text>
+
+  <!-- Arrow from verify to output -->
+  <line x1="380" y1="240" x2="380" y2="290" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
+
+  <!-- Loop back arrow -->
+  <path d="M 540 307 Q 620 307 620 165 Q 620 85 535 85" stroke="#7f8c8d" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arrow-gray)"/>
+  <text x="638" y="185" text-anchor="middle" font-size="9" fill="#7f8c8d" transform="rotate(90,638,185)">next iteration</text>
+
+  <!-- Speedup annotation box -->
+  <rect x="50" y="295" width="160" height="55" rx="6" fill="#f9f9f9" stroke="#bdc3c7" stroke-width="1"/>
+  <text x="130" y="312" text-anchor="middle" font-size="10" font-weight="bold" fill="#2c3e50">Expected Speedup</text>
+  <text x="130" y="328" text-anchor="middle" font-size="10" fill="#555">E[tokens/step] = (1-α^γ)/(1-α)</text>
+  <text x="130" y="344" text-anchor="middle" font-size="10" fill="#555">α ≈ 0.8 → ~2-3× faster</text>
+
+  <!-- Legend: phase separation line -->
+  <line x1="40" y1="165" x2="660" y2="165" stroke="#ecf0f1" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="660" y="162" font-size="9" fill="#bdc3c7" text-anchor="end">↑ draft ↓ verify</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#e67e22"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#2980b9"/>
+    </marker>
+    <marker id="arrow-darkblue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#1a5276"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
+    </marker>
+  </defs>
+
+  <!-- Step counter -->
+  <text x="350" y="368" text-anchor="middle" font-size="10" fill="#7f8c8d">Each verify step = 1 large-model call, but outputs up to γ+1 tokens</text>
+</svg>

@@ -1,0 +1,135 @@
+<svg viewBox="0 0 700 430" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="430" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="350" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">API vs Self-Host Break-Even Analysis</text>
+  <text x="350" y="46" text-anchor="middle" font-size="10" fill="#7f8c8d">Monthly cost ($) vs daily request volume — illustrative, not to scale</text>
+
+  <!-- Chart area: x=80..670, y=60..360 -->
+  <!-- Axis lines -->
+  <line x1="80" y1="60" x2="80" y2="365" stroke="#333" stroke-width="2"/>
+  <line x1="80" y1="365" x2="675" y2="365" stroke="#333" stroke-width="2"/>
+
+  <!-- Y axis label -->
+  <text x="20" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#333" transform="rotate(-90,20,215)">Cost / month ($)</text>
+
+  <!-- X axis label -->
+  <text x="377" y="400" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">Requests / day (thousands)</text>
+
+  <!-- Y axis ticks: 0, 500, 1000, 1500, 2000, 2500, 3000 -->
+  <!-- Map: 0→365, 3000→65. Range=300px for $3000. Scale=0.1px/$  -->
+  <!-- y = 365 - (value * 300/3000) = 365 - value*0.1 -->
+  <line x1="75" y1="365" x2="80" y2="365" stroke="#333" stroke-width="1"/>
+  <text x="72" y="369" text-anchor="end" font-size="10" fill="#555">0</text>
+  <line x1="75" y1="315" x2="80" y2="315" stroke="#333" stroke-width="1"/>
+  <text x="72" y="319" text-anchor="end" font-size="10" fill="#555">500</text>
+  <line x1="75" y1="265" x2="80" y2="265" stroke="#333" stroke-width="1"/>
+  <text x="72" y="269" text-anchor="end" font-size="10" fill="#555">1,000</text>
+  <line x1="75" y1="215" x2="80" y2="215" stroke="#333" stroke-width="1"/>
+  <text x="72" y="219" text-anchor="end" font-size="10" fill="#555">1,500</text>
+  <line x1="75" y1="165" x2="80" y2="165" stroke="#333" stroke-width="1"/>
+  <text x="72" y="169" text-anchor="end" font-size="10" fill="#555">2,000</text>
+  <line x1="75" y1="115" x2="80" y2="115" stroke="#333" stroke-width="1"/>
+  <text x="72" y="119" text-anchor="end" font-size="10" fill="#555">2,500</text>
+  <line x1="75" y1="65" x2="80" y2="65" stroke="#333" stroke-width="1"/>
+  <text x="72" y="69" text-anchor="end" font-size="10" fill="#555">3,000</text>
+
+  <!-- X axis ticks: 0, 100k, 200k, 300k, 400k, 500k (each tick = step of 100k requests/day)
+       Map: 0→80, 1M→670. Range=590px for 1M req. 100k = 59px -->
+  <line x1="80" y1="365" x2="80" y2="370" stroke="#333" stroke-width="1"/>
+  <text x="80" y="381" text-anchor="middle" font-size="10" fill="#555">0</text>
+  <line x1="139" y1="365" x2="139" y2="370" stroke="#333" stroke-width="1"/>
+  <text x="139" y="381" text-anchor="middle" font-size="10" fill="#555">100</text>
+  <line x1="198" y1="365" x2="198" y2="370" stroke="#333" stroke-width="1"/>
+  <text x="198" y="381" text-anchor="middle" font-size="10" fill="#555">200</text>
+  <line x1="257" y1="365" x2="257" y2="370" stroke="#333" stroke-width="1"/>
+  <text x="257" y="381" text-anchor="middle" font-size="10" fill="#555">300</text>
+  <line x1="316" y1="365" x2="316" y2="370" stroke="#333" stroke-width="1"/>
+  <text x="316" y="381" text-anchor="middle" font-size="10" fill="#555">400</text>
+  <line x1="375" y1="365" x2="375" y2="370" stroke="#333" stroke-width="1"/>
+  <text x="375" y="381" text-anchor="middle" font-size="10" fill="#555">500</text>
+  <line x1="434" y1="365" x2="434" y2="370" stroke="#333" stroke-width="1"/>
+  <text x="434" y="381" text-anchor="middle" font-size="10" fill="#555">600</text>
+  <line x1="493" y1="365" x2="493" y2="370" stroke="#333" stroke-width="1"/>
+  <text x="493" y="381" text-anchor="middle" font-size="10" fill="#555">700</text>
+  <line x1="552" y1="365" x2="552" y2="370" stroke="#333" stroke-width="1"/>
+  <text x="552" y="381" text-anchor="middle" font-size="10" fill="#555">800</text>
+  <line x1="611" y1="365" x2="611" y2="370" stroke="#333" stroke-width="1"/>
+  <text x="611" y="381" text-anchor="middle" font-size="10" fill="#555">900</text>
+  <line x1="670" y1="365" x2="670" y2="370" stroke="#333" stroke-width="1"/>
+  <text x="670" y="381" text-anchor="middle" font-size="10" fill="#555">1,000</text>
+
+  <!-- Grid lines (light) -->
+  <line x1="80" y1="315" x2="675" y2="315" stroke="#f0f0f0" stroke-width="1"/>
+  <line x1="80" y1="265" x2="675" y2="265" stroke="#f0f0f0" stroke-width="1"/>
+  <line x1="80" y1="215" x2="675" y2="215" stroke="#f0f0f0" stroke-width="1"/>
+  <line x1="80" y1="165" x2="675" y2="165" stroke="#f0f0f0" stroke-width="1"/>
+  <line x1="80" y1="115" x2="675" y2="115" stroke="#f0f0f0" stroke-width="1"/>
+  <line x1="80" y1="65" x2="675" y2="65" stroke="#f0f0f0" stroke-width="1"/>
+
+  <!-- Shaded region: "API wins" (left of breakeven, BELOW self-host line above API line) -->
+  <!-- Break-even at x=316 (400k req/day) -->
+  <!-- API wins left region: polygon from (80,365) up API line to (316,165) then self-host line back down to (80,265) -->
+  <polygon points="80,365 316,165 80,265" fill="#fef9e7" opacity="0.7"/>
+
+  <!-- Self-host wins right region: polygon from (316,165) along API line to (670,65) then along bottom to (670,215) then self-host back to (316,165) -->
+  <polygon points="316,165 670,65 670,215 316,165" fill="#eafaf1" opacity="0.7"/>
+
+  <!-- API cost line: starts $0 at 0 requests, rises linearly
+       Assume: $0.002 per 1k tokens, avg 500 tokens/request → $0.001/req
+       1M req/day * 30 days * $0.001 = $30,000... that's too high.
+       Let's use: $0.0005/request (moderate API pricing)
+       At 0 req/day: $0/month
+       At 100k req/day: 100k*30*0.0005 = $1500/month  → y = 365 - 1500*0.1 = 215
+       At 200k req/day: $3000/month → y = 65
+       At 400k req/day: $6000/month → off chart, so cap at 670/670
+       Actually let's use smaller: $0.00015/req (cheap model)
+       100k/day * 30 * 0.00015 = $450 → y = 365 - 450*0.1 = 320
+       400k/day * 30 * 0.00015 = $1800 → y = 365 - 1800*0.1 = 185
+       1M/day * 30 * 0.00015 = $4500 → off chart
+       Let's just do visual lines, annotated with the formulas.
+       API: y = 365 - (x_req_per_day * 30 * price_per_req * 0.1)
+       For visual: goes from (80,365) to (670,65) — linear -->
+
+  <!-- API Cost Line (red, linear) -->
+  <line x1="80" y1="365" x2="670" y2="65" stroke="#e74c3c" stroke-width="2.5"/>
+
+  <!-- Self-host line: fixed GPU cost + small variable overhead
+       Fixed: ~$1200/month (2x A10 GPU), variable ~very small
+       y = 365 - 1200*0.1 = 245 (flat line with slight upward curve for overhead)
+       Show as nearly flat from x=80, y=245 to x=670, y=215 (slight slope for ops overhead) -->
+  <line x1="80" y1="245" x2="670" y2="215" stroke="#2980b9" stroke-width="2.5"/>
+
+  <!-- Break-even point intersection -->
+  <!-- Lines intersect: solve 365 - 300*(x-80)/590 = 245 - 30*(x-80)/590
+       300*(x-80)/590 - 30*(x-80)/590 = 120
+       270*(x-80)/590 = 120
+       x - 80 = 120*590/270 = 262
+       x = 342 → ~342k req/day breakeven -->
+  <circle cx="342" cy="212" r="7" fill="#f39c12" stroke="#fff" stroke-width="2"/>
+  <line x1="342" y1="212" x2="342" y2="365" stroke="#f39c12" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="342" y="360" text-anchor="middle" font-size="9" fill="#f39c12">~342k req/day</text>
+  <text x="355" y="200" font-size="10" font-weight="bold" fill="#e67e22">Break-even</text>
+  <text x="355" y="213" font-size="9" fill="#e67e22">~$1,260/month</text>
+
+  <!-- "API wins" label in left region -->
+  <text x="165" y="330" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b" opacity="0.7">API wins</text>
+  <text x="165" y="344" text-anchor="middle" font-size="10" fill="#c0392b" opacity="0.7">lower volume</text>
+
+  <!-- "Self-host wins" label in right region -->
+  <text x="520" y="260" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a5276" opacity="0.7">Self-host wins</text>
+  <text x="520" y="274" text-anchor="middle" font-size="10" fill="#1a5276" opacity="0.7">high volume</text>
+
+  <!-- Vertical fixed cost annotation for self-host -->
+  <line x1="80" y1="365" x2="80" y2="245" stroke="#2980b9" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="84" y="308" font-size="9" fill="#2980b9">Fixed GPU</text>
+  <text x="84" y="319" font-size="9" fill="#2980b9">cost (~$1,200)</text>
+
+  <!-- Legend -->
+  <line x1="100" y1="420" x2="130" y2="420" stroke="#e74c3c" stroke-width="2.5"/>
+  <text x="135" y="424" font-size="11" fill="#333">Hosted API (linear $/req)</text>
+  <line x1="290" y1="420" x2="320" y2="420" stroke="#2980b9" stroke-width="2.5"/>
+  <text x="325" y="424" font-size="11" fill="#333">Self-hosted GPU (fixed + overhead)</text>
+  <circle cx="510" cy="420" r="6" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+  <text x="520" y="424" font-size="11" fill="#333">Break-even point</text>
+</svg>

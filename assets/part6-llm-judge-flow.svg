@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350" font-family="Arial, sans-serif" font-size="13">
+  <!-- Background -->
+  <rect width="800" height="350" fill="#ffffff" rx="8"/>
+
+  <!-- Title -->
+  <text x="400" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">LLM-as-Judge Evaluation Pipeline</text>
+
+  <!-- ============ INPUT BOXES ============ -->
+  <!-- Question box -->
+  <rect x="30" y="55" width="130" height="44" rx="6" fill="#e8f4fd" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="95" y="72" text-anchor="middle" font-weight="bold" fill="#1a5276">Question</text>
+  <text x="95" y="89" text-anchor="middle" fill="#2c3e50" font-size="11">(user query)</text>
+
+  <!-- Ground Truth box -->
+  <rect x="30" y="120" width="130" height="44" rx="6" fill="#eafaf1" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="95" y="137" text-anchor="middle" font-weight="bold" fill="#1e8449">Ground Truth</text>
+  <text x="95" y="154" text-anchor="middle" fill="#2c3e50" font-size="11">(reference answer)</text>
+
+  <!-- LLM Answer box -->
+  <rect x="30" y="185" width="130" height="44" rx="6" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
+  <text x="95" y="202" text-anchor="middle" font-weight="bold" fill="#9a6e00">LLM Answer</text>
+  <text x="95" y="219" text-anchor="middle" fill="#2c3e50" font-size="11">(model output)</text>
+
+  <!-- ============ ARROWS TO JUDGE ============ -->
+  <line x1="161" y1="77" x2="285" y2="115" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="161" y1="142" x2="285" y2="142" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="161" y1="207" x2="285" y2="168" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============ JUDGE LLM ============ -->
+  <rect x="286" y="108" width="150" height="68" rx="8" fill="#f4ecf7" stroke="#8e44ad" stroke-width="2"/>
+  <text x="361" y="130" text-anchor="middle" font-weight="bold" font-size="14" fill="#6c3483">Judge LLM</text>
+  <text x="361" y="148" text-anchor="middle" fill="#4a235a" font-size="11">Rubric-based</text>
+  <text x="361" y="163" text-anchor="middle" fill="#4a235a" font-size="11">scoring prompt</text>
+
+  <!-- ============ ARROW JUDGE → OUTPUT ============ -->
+  <line x1="437" y1="142" x2="540" y2="142" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============ OUTPUT BOX ============ -->
+  <rect x="541" y="108" width="140" height="68" rx="8" fill="#fdedec" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="611" y="130" text-anchor="middle" font-weight="bold" fill="#922b21">Score + Reason</text>
+  <text x="611" y="148" text-anchor="middle" fill="#5d1a1a" font-size="11">0–5 numeric</text>
+  <text x="611" y="163" text-anchor="middle" fill="#5d1a1a" font-size="11">+ explanation</text>
+
+  <!-- ============ POSITION BIAS MITIGATION ============ -->
+  <!-- Swap A/B box -->
+  <rect x="250" y="240" width="165" height="50" rx="6" fill="#fdf2e9" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="332" y="260" text-anchor="middle" font-weight="bold" fill="#935116" font-size="12">Swap A/B Order</text>
+  <text x="332" y="278" text-anchor="middle" fill="#6e3a0d" font-size="11">mitigates position bias</text>
+
+  <!-- Dashed arrow from judge down to swap -->
+  <line x1="361" y1="176" x2="361" y2="239" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowOrange)"/>
+
+  <!-- ============ ENSEMBLE / MULTIPLE JUDGES ============ -->
+  <rect x="560" y="220" width="200" height="90" rx="6" fill="#eaf4fb" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="660" y="242" text-anchor="middle" font-weight="bold" fill="#1a5276" font-size="12">Multiple Judges</text>
+  <text x="660" y="260" text-anchor="middle" fill="#1a3050" font-size="11">Judge-1 (GPT-4o)</text>
+  <text x="660" y="276" text-anchor="middle" fill="#1a3050" font-size="11">Judge-2 (Claude 3.7)</text>
+  <text x="660" y="292" text-anchor="middle" fill="#1a3050" font-size="11">Ensemble → final score</text>
+
+  <!-- Arrow from output down to ensemble -->
+  <line x1="611" y1="176" x2="611" y2="219" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowBlue)"/>
+  <line x1="611" y1="219" x2="660" y2="219" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- ============ LEGEND ============ -->
+  <text x="30" y="330" font-size="11" fill="#777">Solid lines = primary pipeline</text>
+  <line x1="220" y1="327" x2="250" y2="327" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="255" y="330" font-size="11" fill="#777">Swap for bias mitigation</text>
+  <line x1="430" y1="327" x2="460" y2="327" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="465" y="330" font-size="11" fill="#777">Ensemble judges</text>
+
+  <!-- ============ ARROW MARKERS ============ -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#555"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#e67e22"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#2980b9"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,58 @@
+<svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="420" fill="#ffffff"/>
+  <!-- Title -->
+  <text x="350" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a2e">Chinchilla Scaling Laws — Log-Log Curves</text>
+
+  <!-- ===== LEFT CHART: Loss vs Compute ===== -->
+  <rect x="40" y="50" width="290" height="220" fill="#f8f9ff" stroke="#ccccdd" stroke-width="1"/>
+  <text x="185" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">Loss vs. Compute (FLOPs)</text>
+  <!-- Axes -->
+  <line x1="70" y1="250" x2="310" y2="250" stroke="#555" stroke-width="1.5"/>
+  <line x1="70" y1="60" x2="70" y2="250" stroke="#555" stroke-width="1.5"/>
+  <text x="190" y="268" text-anchor="middle" font-size="10" fill="#555">log(Compute C)</text>
+  <text x="22" y="160" text-anchor="middle" font-size="10" fill="#555" transform="rotate(-90 22 160)">log(Loss L)</text>
+  <!-- Kaplan curve (steeper, model-dominated) -->
+  <polyline points="80,230 120,200 160,178 200,162 240,150 280,141 310,135" fill="none" stroke="#e07b39" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <text x="285" y="130" font-size="9" fill="#e07b39">Kaplan (2020)</text>
+  <!-- Chinchilla curve (flatter, compute-optimal) -->
+  <polyline points="80,235 120,210 160,190 200,174 240,161 280,150 310,142" fill="none" stroke="#2e6da4" stroke-width="2.5"/>
+  <text x="270" y="145" font-size="9" fill="#2e6da4">Chinchilla</text>
+  <!-- Annotations -->
+  <circle cx="200" cy="174" r="4" fill="#2e6da4"/>
+  <text x="202" y="170" font-size="8" fill="#2e6da4">Compute-optimal</text>
+  <!-- Log tick marks -->
+  <text x="80" y="262" text-anchor="middle" font-size="9" fill="#777">10²²</text>
+  <text x="155" y="262" text-anchor="middle" font-size="9" fill="#777">10²³</text>
+  <text x="230" y="262" text-anchor="middle" font-size="9" fill="#777">10²⁴</text>
+  <text x="305" y="262" text-anchor="middle" font-size="9" fill="#777">10²⁵</text>
+
+  <!-- ===== RIGHT CHART: N* and D* vs Compute ===== -->
+  <rect x="370" y="50" width="290" height="220" fill="#f8f9ff" stroke="#ccccdd" stroke-width="1"/>
+  <text x="515" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">Optimal N* and D* vs. Compute</text>
+  <!-- Axes -->
+  <line x1="400" y1="250" x2="640" y2="250" stroke="#555" stroke-width="1.5"/>
+  <line x1="400" y1="60" x2="400" y2="250" stroke="#555" stroke-width="1.5"/>
+  <text x="520" y="268" text-anchor="middle" font-size="10" fill="#555">log(Compute C)</text>
+  <text x="358" y="160" text-anchor="middle" font-size="10" fill="#555" transform="rotate(-90 358 160)">log(N* or D*)</text>
+  <!-- N* line (model size) -->
+  <polyline points="410,235 460,210 510,190 560,172 610,157 640,148" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="620" y="143" font-size="9" fill="#c0392b">N* (params)</text>
+  <!-- D* line (tokens) — roughly same slope as N* under Chinchilla -->
+  <polyline points="410,240 460,215 510,194 560,176 610,161 640,152" fill="none" stroke="#27ae60" stroke-width="2.5" stroke-dasharray="4,2"/>
+  <text x="620" y="167" font-size="9" fill="#27ae60">D* (tokens)</text>
+  <!-- Chinchilla ratio label -->
+  <line x1="540" y1="172" x2="540" y2="176" stroke="#888" stroke-width="1"/>
+  <text x="545" y="195" font-size="8.5" fill="#888">D* ≈ 20 × N*</text>
+  <!-- Log tick marks -->
+  <text x="410" y="262" text-anchor="middle" font-size="9" fill="#777">10²²</text>
+  <text x="480" y="262" text-anchor="middle" font-size="9" fill="#777">10²³</text>
+  <text x="550" y="262" text-anchor="middle" font-size="9" fill="#777">10²⁴</text>
+  <text x="620" y="262" text-anchor="middle" font-size="9" fill="#777">10²⁵</text>
+
+  <!-- ===== Bottom formula box ===== -->
+  <rect x="40" y="295" width="620" height="100" fill="#eef2fb" stroke="#b0b8d8" stroke-width="1" rx="6"/>
+  <text x="350" y="318" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a2e">Chinchilla Power-Law Formula</text>
+  <text x="350" y="342" text-anchor="middle" font-size="12" fill="#333">L(N, D) = A / N^α  +  B / D^β  +  E</text>
+  <text x="350" y="362" text-anchor="middle" font-size="11" fill="#555">Kaplan best fit: α ≈ 0.076, β ≈ 0.095  |  Chinchilla best fit: α ≈ β ≈ 0.5</text>
+  <text x="350" y="382" text-anchor="middle" font-size="10.5" fill="#888">Compute-optimal: N* ≈ (C / 6 × 20)^0.5   |   D* ≈ 20 × N*   (mid-2026 snapshot)</text>
+</svg>

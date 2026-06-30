@@ -1,0 +1,87 @@
+<svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="350" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#333"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="400" y="28" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1a1a2e">Multi-Head Attention: Split, Attend, Concat</text>
+
+  <!-- Input embeddings box -->
+  <rect x="20" y="140" width="110" height="60" rx="6" fill="#e8f4fd" stroke="#2980b9" stroke-width="2"/>
+  <text x="75" y="164" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2980b9">Input X</text>
+  <text x="75" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">(n × d_model)</text>
+
+  <!-- Arrow to split -->
+  <line x1="130" y1="170" x2="175" y2="170" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Split label -->
+  <text x="178" y="155" font-family="sans-serif" font-size="11" fill="#666">split</text>
+  <text x="178" y="168" font-family="sans-serif" font-size="11" fill="#666">into h</text>
+  <text x="178" y="181" font-family="sans-serif" font-size="11" fill="#666">heads</text>
+
+  <!-- Branch lines from x=220 to 3 heads (top, middle, bottom) -->
+  <line x1="220" y1="170" x2="220" y2="80" stroke="#555" stroke-width="1.5"/>
+  <line x1="220" y1="80" x2="270" y2="80" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <line x1="220" y1="170" x2="270" y2="170" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <line x1="220" y1="170" x2="220" y2="260" stroke="#555" stroke-width="1.5"/>
+  <line x1="220" y1="260" x2="270" y2="260" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Head 1 box -->
+  <rect x="270" y="55" width="130" height="50" rx="6" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+  <text x="335" y="77" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#e67e22">Head 1</text>
+  <text x="335" y="95" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#777">Self-Attention(Q1,K1,V1)</text>
+
+  <!-- Head 2 box -->
+  <rect x="270" y="145" width="130" height="50" rx="6" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+  <text x="335" y="167" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#e67e22">Head 2</text>
+  <text x="335" y="185" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#777">Self-Attention(Q2,K2,V2)</text>
+
+  <!-- Head h box (dotted border to indicate last) -->
+  <rect x="270" y="235" width="130" height="50" rx="6" fill="#fdebd0" stroke="#e67e22" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="335" y="257" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#e67e22">Head h</text>
+  <text x="335" y="275" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#777">Self-Attention(Qh,Kh,Vh)</text>
+
+  <!-- Dots between head2 and headh -->
+  <text x="335" y="222" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#aaa">...</text>
+
+  <!-- Arrows from heads to concat point -->
+  <line x1="400" y1="80" x2="450" y2="80" stroke="#555" stroke-width="1.5"/>
+  <line x1="450" y1="80" x2="450" y2="170" stroke="#555" stroke-width="1.5"/>
+
+  <line x1="400" y1="170" x2="450" y2="170" stroke="#555" stroke-width="1.5"/>
+
+  <line x1="400" y1="260" x2="450" y2="260" stroke="#555" stroke-width="1.5"/>
+  <line x1="450" y1="260" x2="450" y2="170" stroke="#555" stroke-width="1.5"/>
+
+  <line x1="450" y1="170" x2="490" y2="170" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Concat box -->
+  <rect x="490" y="145" width="90" height="50" rx="6" fill="#e8daef" stroke="#8e44ad" stroke-width="2"/>
+  <text x="535" y="167" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#8e44ad">Concat</text>
+  <text x="535" y="185" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#777">(n × hd_v)</text>
+
+  <!-- Arrow to W_O -->
+  <line x1="580" y1="170" x2="620" y2="170" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- W_O box -->
+  <rect x="620" y="145" width="80" height="50" rx="6" fill="#fef9e7" stroke="#f39c12" stroke-width="2"/>
+  <text x="660" y="164" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e67e22">W_O</text>
+  <text x="660" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#777">projection</text>
+
+  <!-- Arrow to output -->
+  <line x1="700" y1="170" x2="740" y2="170" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Output box -->
+  <rect x="740" y="145" width="45" height="50" rx="6" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+  <text x="762" y="167" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#27ae60">Out</text>
+  <text x="762" y="184" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555">n×d</text>
+
+  <!-- Bottom note -->
+  <text x="400" y="325" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#999">Each head learns different attention patterns; outputs are concatenated and linearly projected</text>
+</svg>

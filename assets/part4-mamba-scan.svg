@@ -1,0 +1,114 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="300" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#333"/>
+    </marker>
+    <marker id="arrblue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2980b9"/>
+    </marker>
+    <marker id="arrpurple" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#8e44ad"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="400" y="28" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1a1a2e">Mamba Selective SSM Scan</text>
+
+  <!-- ===== TOP ROW: inputs x_1 ... x_T ===== -->
+  <text x="30" y="72" font-family="sans-serif" font-size="11" fill="#555">Inputs:</text>
+
+  <!-- x_1 -->
+  <rect x="80" y="55" width="60" height="36" rx="5" fill="#e8f4fd" stroke="#2980b9" stroke-width="2"/>
+  <text x="110" y="78" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2980b9">x_1</text>
+
+  <!-- x_2 -->
+  <rect x="220" y="55" width="60" height="36" rx="5" fill="#e8f4fd" stroke="#2980b9" stroke-width="2"/>
+  <text x="250" y="78" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2980b9">x_2</text>
+
+  <!-- x_3 -->
+  <rect x="360" y="55" width="60" height="36" rx="5" fill="#e8f4fd" stroke="#2980b9" stroke-width="2"/>
+  <text x="390" y="78" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2980b9">x_3</text>
+
+  <!-- dots -->
+  <text x="480" y="78" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#aaa">...</text>
+
+  <!-- x_T -->
+  <rect x="570" y="55" width="60" height="36" rx="5" fill="#e8f4fd" stroke="#2980b9" stroke-width="2"/>
+  <text x="600" y="78" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2980b9">x_T</text>
+
+  <!-- ===== MIDDLE ROW: hidden states h_0 ... h_T ===== -->
+  <text x="30" y="172" font-family="sans-serif" font-size="11" fill="#555">States:</text>
+
+  <!-- h_0 (initial state) -->
+  <rect x="68" y="152" width="60" height="36" rx="5" fill="#f9f9f9" stroke="#aaa" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="98" y="175" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#aaa">h_0</text>
+
+  <!-- h_1 -->
+  <rect x="208" y="152" width="60" height="36" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+  <text x="238" y="175" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e67e22">h_1</text>
+
+  <!-- h_2 -->
+  <rect x="348" y="152" width="60" height="36" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+  <text x="378" y="175" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e67e22">h_2</text>
+
+  <!-- h_3 -->
+  <rect x="488" y="152" width="60" height="36" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+  <text x="518" y="175" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e67e22">h_3</text>
+
+  <!-- dots -->
+  <text x="600" y="175" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#aaa">...</text>
+
+  <!-- h_T -->
+  <rect x="648" y="152" width="60" height="36" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+  <text x="678" y="175" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e67e22">h_T</text>
+
+  <!-- ===== Diagonal arrows: x_t + h_{t-1} → h_t ===== -->
+  <!-- x_1 + h_0 → h_1 -->
+  <line x1="128" y1="80" x2="215" y2="152" stroke="#333" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr)"/>
+  <line x1="128" y1="170" x2="210" y2="170" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- x_2 + h_1 → h_2 -->
+  <line x1="268" y1="80" x2="355" y2="152" stroke="#333" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr)"/>
+  <line x1="268" y1="170" x2="350" y2="170" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- x_3 + h_2 → h_3 -->
+  <line x1="408" y1="80" x2="493" y2="152" stroke="#333" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr)"/>
+  <line x1="408" y1="170" x2="490" y2="170" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- x_T + h_{T-1} → h_T -->
+  <line x1="618" y1="80" x2="653" y2="152" stroke="#333" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr)"/>
+
+  <!-- Transition equation box (center) -->
+  <rect x="290" y="112" width="200" height="28" rx="5" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
+  <text x="390" y="126" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#e67e22" font-weight="bold">h_t = A(x_t)·h_{t-1} + B(x_t)·x_t</text>
+
+  <!-- ===== BOTTOM ROW: outputs y_1 ... y_T ===== -->
+  <text x="30" y="262" font-family="sans-serif" font-size="11" fill="#555">Outputs:</text>
+
+  <!-- y_1 -->
+  <rect x="208" y="242" width="60" height="36" rx="5" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+  <text x="238" y="265" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#27ae60">y_1</text>
+
+  <!-- y_2 -->
+  <rect x="348" y="242" width="60" height="36" rx="5" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+  <text x="378" y="265" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#27ae60">y_2</text>
+
+  <!-- y_3 -->
+  <rect x="488" y="242" width="60" height="36" rx="5" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+  <text x="518" y="265" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#27ae60">y_3</text>
+
+  <!-- y_T -->
+  <rect x="648" y="242" width="60" height="36" rx="5" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+  <text x="678" y="265" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#27ae60">y_T</text>
+
+  <!-- Arrows from h states down to y outputs -->
+  <line x1="238" y1="188" x2="238" y2="242" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrblue)"/>
+  <line x1="378" y1="188" x2="378" y2="242" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrblue)"/>
+  <line x1="518" y1="188" x2="518" y2="242" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrblue)"/>
+  <line x1="678" y1="188" x2="678" y2="242" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrblue)"/>
+
+  <!-- y equation label -->
+  <text x="400" y="295" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#888">y_t = C(x_t) · h_t   (A, B, C are input-dependent — "selective")</text>
+</svg>

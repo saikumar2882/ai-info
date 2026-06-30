@@ -1,0 +1,77 @@
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="320" fill="#ffffff"/>
+  <text x="350" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a2e">Knowledge Distillation: Teacher → Student</text>
+
+  <!-- Teacher model (large) -->
+  <rect x="30" y="55" width="170" height="110" fill="#fde9d9" stroke="#c0392b" stroke-width="2" rx="6"/>
+  <text x="115" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#922b21">Teacher</text>
+  <text x="115" y="100" text-anchor="middle" font-size="11" fill="#922b21">Large Model</text>
+  <text x="115" y="117" text-anchor="middle" font-size="10" fill="#555">e.g. 70B or 671B</text>
+  <text x="115" y="132" text-anchor="middle" font-size="10" fill="#555">High quality outputs</text>
+  <text x="115" y="147" text-anchor="middle" font-size="10" fill="#555">expensive to serve</text>
+
+  <!-- Soft labels arrow -->
+  <line x1="202" y1="110" x2="258" y2="110" stroke="#c0392b" stroke-width="2" marker-end="url(#distillarrow)"/>
+  <text x="230" y="103" text-anchor="middle" font-size="9" fill="#c0392b">soft labels</text>
+  <text x="230" y="125" text-anchor="middle" font-size="9" fill="#888">(logits/probs</text>
+  <text x="230" y="137" text-anchor="middle" font-size="9" fill="#888">at temp T)</text>
+
+  <!-- Distillation loss box -->
+  <rect x="260" y="70" width="180" height="80" fill="#f5eeff" stroke="#8e44ad" stroke-width="1.5" rx="5"/>
+  <text x="350" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b2d8e">Distillation Loss</text>
+  <text x="350" y="110" text-anchor="middle" font-size="9" fill="#333">L = α·CE(y, student)</text>
+  <text x="350" y="124" text-anchor="middle" font-size="9" fill="#333">+ (1-α)·T²·KL(teacher||student)</text>
+  <text x="350" y="138" text-anchor="middle" font-size="9" fill="#888">T=temperature, α=hard-label weight</text>
+
+  <!-- Arrow to student -->
+  <line x1="442" y1="110" x2="498" y2="110" stroke="#27ae60" stroke-width="2" marker-end="url(#distarrow2)"/>
+  <text x="470" y="103" text-anchor="middle" font-size="9" fill="#27ae60">distilled</text>
+  <text x="470" y="125" text-anchor="middle" font-size="9" fill="#888">knowledge</text>
+
+  <!-- Student model (small) -->
+  <rect x="500" y="55" width="170" height="110" fill="#e8f8e8" stroke="#27ae60" stroke-width="2" rx="6"/>
+  <text x="585" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a6b35">Student</text>
+  <text x="585" y="100" text-anchor="middle" font-size="11" fill="#1a6b35">Small Model</text>
+  <text x="585" y="117" text-anchor="middle" font-size="10" fill="#555">e.g. 1.5B–8B</text>
+  <text x="585" y="132" text-anchor="middle" font-size="10" fill="#555">~teacher quality</text>
+  <text x="585" y="147" text-anchor="middle" font-size="10" fill="#555">cheap to serve</text>
+
+  <!-- Data distillation variant -->
+  <rect x="30" y="190" width="640" height="120" fill="#f8f8f8" stroke="#ccc" stroke-width="1" rx="6"/>
+  <text x="350" y="212" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a2e">Modern "Data Distillation" Variant (LLM era)</text>
+
+  <!-- Boxes for data distillation flow -->
+  <rect x="50" y="222" width="130" height="50" fill="#fde9d9" stroke="#c0392b" stroke-width="1" rx="4"/>
+  <text x="115" y="244" text-anchor="middle" font-size="10" font-weight="bold" fill="#922b21">Teacher generates</text>
+  <text x="115" y="259" text-anchor="middle" font-size="9" fill="#555">reasoning traces/</text>
+  <text x="115" y="271" text-anchor="middle" font-size="9" fill="#555">synthetic data</text>
+
+  <line x1="182" y1="247" x2="208" y2="247" stroke="#555" stroke-width="1.5" marker-end="url(#distillarrow)"/>
+
+  <rect x="210" y="222" width="130" height="50" fill="#e8f4fd" stroke="#2e6da4" stroke-width="1" rx="4"/>
+  <text x="275" y="244" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a4a8a">SFT student on</text>
+  <text x="275" y="259" text-anchor="middle" font-size="9" fill="#555">teacher's outputs</text>
+  <text x="275" y="271" text-anchor="middle" font-size="9" fill="#555">(no logit matching)</text>
+
+  <line x1="342" y1="247" x2="368" y2="247" stroke="#555" stroke-width="1.5" marker-end="url(#distillarrow)"/>
+
+  <rect x="370" y="222" width="130" height="50" fill="#e8f8e8" stroke="#27ae60" stroke-width="1" rx="4"/>
+  <text x="435" y="244" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a6b35">Small model with</text>
+  <text x="435" y="259" text-anchor="middle" font-size="9" fill="#555">big-model capability</text>
+  <text x="435" y="271" text-anchor="middle" font-size="9" fill="#555">on target tasks</text>
+
+  <!-- Examples -->
+  <text x="560" y="238" text-anchor="middle" font-size="9.5" fill="#333">Real examples:</text>
+  <text x="560" y="253" text-anchor="middle" font-size="9" fill="#555">R1 → Qwen-1.5B SFT</text>
+  <text x="560" y="266" text-anchor="middle" font-size="9" fill="#555">Llama 4 Behemoth → Scout</text>
+  <text x="560" y="279" text-anchor="middle" font-size="9" fill="#888">(mid-2026 snapshot)</text>
+
+  <defs>
+    <marker id="distillarrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c0392b"/>
+    </marker>
+    <marker id="distarrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
+    </marker>
+  </defs>
+</svg>

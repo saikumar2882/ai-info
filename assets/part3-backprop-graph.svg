@@ -1,0 +1,110 @@
+<svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="780" height="420" fill="#ffffff"/>
+  <!-- Title -->
+  <text x="390" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">Forward &amp; Backward Propagation — 2-Layer Net Computation Graph</text>
+
+  <!-- ===== INPUT LAYER ===== -->
+  <rect x="30" y="60" width="80" height="40" rx="6" fill="#e8f4f8" stroke="#5b9bd5" stroke-width="1.5"/>
+  <text x="70" y="84" text-anchor="middle" font-size="13" fill="#1a1a2e">x  (input)</text>
+
+  <!-- ===== LAYER 1 ===== -->
+  <!-- z1 node -->
+  <rect x="180" y="60" width="80" height="40" rx="6" fill="#fff3cd" stroke="#f0a500" stroke-width="1.5"/>
+  <text x="220" y="80" text-anchor="middle" font-size="12" fill="#1a1a2e">z¹ = W¹x+b¹</text>
+  <text x="220" y="95" text-anchor="middle" font-size="10" fill="#666">pre-activation</text>
+
+  <!-- h1 node -->
+  <rect x="340" y="60" width="80" height="40" rx="6" fill="#d4edda" stroke="#28a745" stroke-width="1.5"/>
+  <text x="380" y="80" text-anchor="middle" font-size="12" fill="#1a1a2e">h¹ = ReLU(z¹)</text>
+  <text x="380" y="95" text-anchor="middle" font-size="10" fill="#666">activation</text>
+
+  <!-- ===== LAYER 2 ===== -->
+  <rect x="500" y="60" width="80" height="40" rx="6" fill="#fff3cd" stroke="#f0a500" stroke-width="1.5"/>
+  <text x="540" y="80" text-anchor="middle" font-size="12" fill="#1a1a2e">z² = W²h¹+b²</text>
+  <text x="540" y="95" text-anchor="middle" font-size="10" fill="#666">pre-activation</text>
+
+  <rect x="660" y="60" width="80" height="40" rx="6" fill="#d4edda" stroke="#28a745" stroke-width="1.5"/>
+  <text x="700" y="80" text-anchor="middle" font-size="12" fill="#1a1a2e">ŷ = σ(z²)</text>
+  <text x="700" y="95" text-anchor="middle" font-size="10" fill="#666">output</text>
+
+  <!-- ===== LOSS ===== -->
+  <rect x="660" y="160" width="80" height="40" rx="6" fill="#f8d7da" stroke="#dc3545" stroke-width="1.5"/>
+  <text x="700" y="180" text-anchor="middle" font-size="12" fill="#dc3545">L(ŷ, y)</text>
+  <text x="700" y="195" text-anchor="middle" font-size="10" fill="#666">loss</text>
+
+  <!-- ===== WEIGHTS ===== -->
+  <rect x="180" y="165" width="80" height="35" rx="6" fill="#e8e0f7" stroke="#6f42c1" stroke-width="1.5"/>
+  <text x="220" y="186" text-anchor="middle" font-size="12" fill="#1a1a2e">W¹, b¹</text>
+  <text x="220" y="197" text-anchor="middle" font-size="10" fill="#666">learnable</text>
+
+  <rect x="500" y="165" width="80" height="35" rx="6" fill="#e8e0f7" stroke="#6f42c1" stroke-width="1.5"/>
+  <text x="540" y="186" text-anchor="middle" font-size="12" fill="#1a1a2e">W², b²</text>
+  <text x="540" y="197" text-anchor="middle" font-size="10" fill="#666">learnable</text>
+
+  <!-- ===== FORWARD ARROWS (top row, black) ===== -->
+  <line x1="110" y1="80" x2="178" y2="80" stroke="#333" stroke-width="1.8" marker-end="url(#arrF)"/>
+  <line x1="260" y1="80" x2="338" y2="80" stroke="#333" stroke-width="1.8" marker-end="url(#arrF)"/>
+  <line x1="420" y1="80" x2="498" y2="80" stroke="#333" stroke-width="1.8" marker-end="url(#arrF)"/>
+  <line x1="580" y1="80" x2="658" y2="80" stroke="#333" stroke-width="1.8" marker-end="url(#arrF)"/>
+
+  <!-- ŷ down to Loss -->
+  <line x1="700" y1="100" x2="700" y2="158" stroke="#333" stroke-width="1.8" marker-end="url(#arrF)"/>
+
+  <!-- Weights up to z nodes -->
+  <line x1="220" y1="165" x2="220" y2="102" stroke="#6f42c1" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrW)"/>
+  <line x1="540" y1="165" x2="540" y2="102" stroke="#6f42c1" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrW)"/>
+
+  <!-- ===== BACKWARD ARROWS (bottom, red dashed) ===== -->
+  <!-- Label -->
+  <text x="390" y="270" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc3545">← Backward Pass (gradients flow right-to-left)</text>
+
+  <!-- Loss to z2 -->
+  <path d="M 660 215 Q 610 250 580 215" stroke="#dc3545" stroke-width="1.8" fill="none" stroke-dasharray="5,3" marker-end="url(#arrB)"/>
+  <text x="618" y="248" text-anchor="middle" font-size="10" fill="#dc3545">∂L/∂z²</text>
+
+  <!-- z2 to h1 -->
+  <path d="M 498 215 Q 460 250 420 215" stroke="#dc3545" stroke-width="1.8" fill="none" stroke-dasharray="5,3" marker-end="url(#arrB)"/>
+  <text x="458" y="248" text-anchor="middle" font-size="10" fill="#dc3545">∂L/∂h¹</text>
+
+  <!-- h1 to z1 -->
+  <path d="M 338 215 Q 298 250 260 215" stroke="#dc3545" stroke-width="1.8" fill="none" stroke-dasharray="5,3" marker-end="url(#arrB)"/>
+  <text x="297" y="248" text-anchor="middle" font-size="10" fill="#dc3545">∂L/∂z¹</text>
+
+  <!-- z1 to x -->
+  <path d="M 178 215 Q 140 250 110 215" stroke="#dc3545" stroke-width="1.8" fill="none" stroke-dasharray="5,3" marker-end="url(#arrB)"/>
+  <text x="140" y="248" text-anchor="middle" font-size="10" fill="#dc3545">∂L/∂x</text>
+
+  <!-- Gradients to weights -->
+  <line x1="540" y1="215" x2="540" y2="202" stroke="#dc3545" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrB)"/>
+  <text x="560" y="215" font-size="9" fill="#dc3545">∂L/∂W²</text>
+  <line x1="220" y1="215" x2="220" y2="202" stroke="#dc3545" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrB)"/>
+  <text x="240" y="215" font-size="9" fill="#dc3545">∂L/∂W¹</text>
+
+  <!-- ===== CHAIN RULE ANNOTATIONS ===== -->
+  <rect x="20" y="310" width="740" height="90" rx="8" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+  <text x="390" y="330" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a2e">Chain Rule Trace</text>
+  <text x="30" y="350" font-size="11" fill="#333">∂L/∂W² = ∂L/∂ŷ · ∂ŷ/∂z² · ∂z²/∂W²  =  δ²  ·  (h¹)ᵀ</text>
+  <text x="30" y="368" font-size="11" fill="#333">∂L/∂W¹ = ∂L/∂h¹ · ∂h¹/∂z¹ · ∂z¹/∂W¹  =  (W²ᵀδ²) ⊙ ReLU&apos;(z¹)  ·  xᵀ</text>
+  <text x="30" y="388" font-size="11" fill="#333">δˡ = (Wˡ⁺¹ᵀ δˡ⁺¹) ⊙ φ&apos;(zˡ)   — error signal propagates backward through each layer</text>
+
+  <!-- ===== LEGEND ===== -->
+  <line x1="430" y1="330" x2="460" y2="330" stroke="#333" stroke-width="1.8"/>
+  <text x="465" y="334" font-size="10" fill="#333">forward</text>
+  <line x1="430" y1="350" x2="460" y2="350" stroke="#dc3545" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="465" y="354" font-size="10" fill="#dc3545">backward</text>
+  <line x1="430" y1="370" x2="460" y2="370" stroke="#6f42c1" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="465" y="374" font-size="10" fill="#6f42c1">parameter</text>
+
+  <!-- ===== ARROW MARKERS ===== -->
+  <defs>
+    <marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#333"/>
+    </marker>
+    <marker id="arrB" markerWidth="8" markerHeight="8" refX="0" refY="3.5" orient="auto">
+      <polygon points="8 0, 0 3.5, 8 7" fill="#dc3545"/>
+    </marker>
+    <marker id="arrW" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#6f42c1"/>
+    </marker>
+  </defs>
+</svg>

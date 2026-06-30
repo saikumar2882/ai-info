@@ -1,0 +1,61 @@
+<svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="600" height="320" fill="#ffffff"/>
+  <text x="300" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">ResNet Residual Block — Skip Connection</text>
+
+  <!-- INPUT -->
+  <rect x="240" y="45" width="120" height="38" rx="7" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="2"/>
+  <text x="300" y="68" text-anchor="middle" font-size="13" fill="#1a1a2e">x  (input)</text>
+
+  <!-- CONV 1 -->
+  <rect x="240" y="120" width="120" height="38" rx="7" fill="#d4edda" stroke="#28a745" stroke-width="2"/>
+  <text x="300" y="138" text-anchor="middle" font-size="12" fill="#1a1a2e">Conv 3×3</text>
+  <text x="300" y="153" text-anchor="middle" font-size="10" fill="#666">BatchNorm · ReLU</text>
+
+  <!-- CONV 2 -->
+  <rect x="240" y="195" width="120" height="38" rx="7" fill="#d4edda" stroke="#28a745" stroke-width="2"/>
+  <text x="300" y="213" text-anchor="middle" font-size="12" fill="#1a1a2e">Conv 3×3</text>
+  <text x="300" y="228" text-anchor="middle" font-size="10" fill="#666">BatchNorm</text>
+
+  <!-- SKIP (curved) -->
+  <path d="M 240 64 Q 120 64 120 269 Q 120 270 240 270" stroke="#e65100" stroke-width="2.5" fill="none" stroke-dasharray="6,3"/>
+  <text x="105" y="170" text-anchor="middle" font-size="12" fill="#e65100" transform="rotate(-90,105,170)">skip / identity</text>
+
+  <!-- ADDITION -->
+  <circle cx="300" cy="270" r="16" fill="#fff3cd" stroke="#e6a817" stroke-width="2"/>
+  <text x="300" y="276" text-anchor="middle" font-size="17" fill="#e65100">+</text>
+
+  <!-- RELU after add -->
+  <rect x="240" y="300" width="120" height="10" rx="4" fill="#fff" stroke="#none" stroke-width="0"/>
+
+  <!-- ARROWS -->
+  <line x1="300" y1="83" x2="300" y2="118" stroke="#333" stroke-width="1.8" marker-end="url(#ra)"/>
+  <line x1="300" y1="158" x2="300" y2="193" stroke="#333" stroke-width="1.8" marker-end="url(#ra)"/>
+  <line x1="300" y1="233" x2="300" y2="252" stroke="#333" stroke-width="1.8" marker-end="url(#ra)"/>
+  <!-- skip connects to + -->
+  <line x1="240" y1="270" x2="218" y2="270" stroke="#e65100" stroke-width="2.5" marker-end="url(#ra2)"/>
+
+  <!-- OUTPUT -->
+  <line x1="300" y1="286" x2="300" y2="305" stroke="#333" stroke-width="1.8" marker-end="url(#ra)"/>
+  <rect x="240" y="305" width="120" height="8" rx="0" fill="none"/>
+  <text x="300" y="318" text-anchor="middle" font-size="13" fill="#1a1a2e">ReLU(F(x) + x)</text>
+
+  <!-- F(x) label -->
+  <text x="390" y="175" font-size="12" fill="#28a745">F(x)</text>
+  <text x="390" y="190" font-size="11" fill="#666">(residual)</text>
+
+  <!-- Key insight box -->
+  <rect x="420" y="230" width="165" height="70" rx="7" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="502" y="250" text-anchor="middle" font-size="11" font-weight="bold" fill="#e65100">Why it works:</text>
+  <text x="430" y="267" font-size="10" fill="#333">∂L/∂x gets a direct</text>
+  <text x="430" y="281" font-size="10" fill="#333">gradient path (=1 +</text>
+  <text x="430" y="295" font-size="10" fill="#333">small correction)</text>
+
+  <defs>
+    <marker id="ra" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#333"/>
+    </marker>
+    <marker id="ra2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#e65100"/>
+    </marker>
+  </defs>
+</svg>

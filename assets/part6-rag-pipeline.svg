@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="'Segoe UI', Arial, sans-serif">
+  <!-- Background -->
+  <rect width="1000" height="400" fill="#FFFFFF"/>
+
+  <!-- Lane labels -->
+  <rect x="0" y="0" width="1000" height="30" fill="#F0F4F8"/>
+  <text x="220" y="20" font-size="11" fill="#555" font-weight="bold" text-anchor="middle">INGESTION PIPELINE</text>
+  <text x="550" y="20" font-size="11" fill="#555" font-weight="bold" text-anchor="middle">RETRIEVAL PIPELINE</text>
+  <text x="890" y="20" font-size="11" fill="#555" font-weight="bold" text-anchor="middle">GENERATION</text>
+
+  <!-- Lane backgrounds -->
+  <rect x="0" y="30" width="440" height="370" fill="#EBF4FF" opacity="0.4"/>
+  <rect x="440" y="30" width="420" height="370" fill="#E8F5E9" opacity="0.4"/>
+  <rect x="860" y="30" width="140" height="370" fill="#FFF3E0" opacity="0.4"/>
+
+  <!-- Lane dividers -->
+  <line x1="440" y1="30" x2="440" y2="400" stroke="#CBD5E0" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="860" y1="30" x2="860" y2="400" stroke="#CBD5E0" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- ===== INGESTION ROW (top) ===== -->
+  <!-- Documents box -->
+  <rect x="20" y="70" width="100" height="60" rx="8" fill="#2B6CB0" stroke="#1A4E8A" stroke-width="1.5"/>
+  <text x="70" y="94" font-size="11" fill="white" font-weight="bold" text-anchor="middle">Documents</text>
+  <text x="70" y="110" font-size="9" fill="#BEE3F8" text-anchor="middle">PDF · HTML · TXT</text>
+  <text x="70" y="122" font-size="9" fill="#BEE3F8" text-anchor="middle">DOCX · MD · JSON</text>
+
+  <!-- Arrow 1 -->
+  <line x1="120" y1="100" x2="148" y2="100" stroke="#2B6CB0" stroke-width="2"/>
+  <polygon points="148,95 158,100 148,105" fill="#2B6CB0"/>
+
+  <!-- Chunker box -->
+  <rect x="158" y="70" width="100" height="60" rx="8" fill="#2B6CB0" stroke="#1A4E8A" stroke-width="1.5"/>
+  <text x="208" y="94" font-size="11" fill="white" font-weight="bold" text-anchor="middle">Chunker</text>
+  <text x="208" y="110" font-size="9" fill="#BEE3F8" text-anchor="middle">Fixed / Semantic</text>
+  <text x="208" y="122" font-size="9" fill="#BEE3F8" text-anchor="middle">Recursive / S2B</text>
+
+  <!-- Arrow 2 -->
+  <line x1="258" y1="100" x2="286" y2="100" stroke="#2B6CB0" stroke-width="2"/>
+  <polygon points="286,95 296,100 286,105" fill="#2B6CB0"/>
+
+  <!-- Embedder box -->
+  <rect x="296" y="70" width="100" height="60" rx="8" fill="#2B6CB0" stroke="#1A4E8A" stroke-width="1.5"/>
+  <text x="346" y="94" font-size="11" fill="white" font-weight="bold" text-anchor="middle">Embedder</text>
+  <text x="346" y="110" font-size="9" fill="#BEE3F8" text-anchor="middle">text-embedding-3</text>
+  <text x="346" y="122" font-size="9" fill="#BEE3F8" text-anchor="middle">BGE / E5 / GTE</text>
+
+  <!-- Arrow 3 (down to Vector DB) -->
+  <line x1="396" y1="100" x2="418" y2="100" stroke="#2B6CB0" stroke-width="2"/>
+  <polygon points="418,95 428,100 418,105" fill="#2B6CB0"/>
+
+  <!-- Vector DB -->
+  <ellipse cx="470" cy="100" rx="34" ry="30" fill="#1A4E8A" stroke="#0D3A6B" stroke-width="1.5"/>
+  <text x="470" y="96" font-size="10" fill="white" font-weight="bold" text-anchor="middle">Vector</text>
+  <text x="470" y="110" font-size="10" fill="white" font-weight="bold" text-anchor="middle">DB</text>
+
+  <!-- BM25 index (below vector DB) -->
+  <ellipse cx="470" cy="175" rx="34" ry="26" fill="#276749" stroke="#1C4532" stroke-width="1.5"/>
+  <text x="470" y="170" font-size="10" fill="white" font-weight="bold" text-anchor="middle">BM25</text>
+  <text x="470" y="183" font-size="10" fill="white" font-weight="bold" text-anchor="middle">Index</text>
+
+  <!-- Dashed line from Embedder down to BM25 (parallel ingestion) -->
+  <line x1="346" y1="130" x2="346" y2="175" stroke="#2B6CB0" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="346" y1="175" x2="436" y2="175" stroke="#2B6CB0" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="436,170 446,175 436,180" fill="#2B6CB0"/>
+
+  <!-- ===== RETRIEVAL PIPELINE ===== -->
+  <!-- User Query -->
+  <rect x="20" y="240" width="100" height="55" rx="8" fill="#276749" stroke="#1C4532" stroke-width="1.5"/>
+  <text x="70" y="262" font-size="11" fill="white" font-weight="bold" text-anchor="middle">User Query</text>
+  <text x="70" y="278" font-size="9" fill="#C6F6D5" text-anchor="middle">"How does X</text>
+  <text x="70" y="290" font-size="9" fill="#C6F6D5" text-anchor="middle">work?"</text>
+
+  <!-- Arrow to Query Rewriter -->
+  <line x1="120" y1="267" x2="148" y2="267" stroke="#276749" stroke-width="2"/>
+  <polygon points="148,262 158,267 148,272" fill="#276749"/>
+
+  <!-- Query Rewriter box -->
+  <rect x="158" y="240" width="110" height="55" rx="8" fill="#276749" stroke="#1C4532" stroke-width="1.5"/>
+  <text x="213" y="262" font-size="11" fill="white" font-weight="bold" text-anchor="middle">Query Rewriter</text>
+  <text x="213" y="278" font-size="9" fill="#C6F6D5" text-anchor="middle">HyDE · Multi-Query</text>
+  <text x="213" y="290" font-size="9" fill="#C6F6D5" text-anchor="middle">Step-back · Decomp.</text>
+
+  <!-- Arrow to Hybrid Retriever -->
+  <line x1="268" y1="267" x2="296" y2="267" stroke="#276749" stroke-width="2"/>
+  <polygon points="296,262 306,267 296,272" fill="#276749"/>
+
+  <!-- Hybrid Retriever box -->
+  <rect x="306" y="230" width="130" height="75" rx="8" fill="#276749" stroke="#1C4532" stroke-width="1.5"/>
+  <text x="371" y="252" font-size="10" fill="white" font-weight="bold" text-anchor="middle">Hybrid Retriever</text>
+  <rect x="316" y="260" width="50" height="22" rx="4" fill="#38A169" stroke="#276749" stroke-width="1"/>
+  <text x="341" y="275" font-size="9" fill="white" text-anchor="middle">Dense</text>
+  <rect x="376" y="260" width="50" height="22" rx="4" fill="#38A169" stroke="#276749" stroke-width="1"/>
+  <text x="401" y="275" font-size="9" fill="white" text-anchor="middle">BM25</text>
+  <text x="371" y="298" font-size="9" fill="#C6F6D5" text-anchor="middle">RRF Fusion</text>
+
+  <!-- Arrow from Vector DB down to Hybrid Retriever -->
+  <line x1="470" y1="130" x2="470" y2="220" stroke="#276749" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="470" y1="220" x2="436" y2="242" stroke="#276749" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="438,237 430,246 444,247" fill="#276749"/>
+
+  <!-- Arrow from BM25 index to Hybrid Retriever -->
+  <line x1="504" y1="175" x2="520" y2="175" stroke="#276749" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="520" y1="175" x2="520" y2="267" stroke="#276749" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="520" y1="267" x2="504" y2="267" stroke="#276749" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="504,262 494,267 504,272" fill="#276749"/>
+
+  <!-- Arrow to Reranker -->
+  <line x1="436" y1="267" x2="462" y2="267" stroke="#276749" stroke-width="2"/>
+  <polygon points="462,262 472,267 462,272" fill="#276749"/>
+
+  <!-- Reranker box -->
+  <rect x="472" y="240" width="110" height="55" rx="8" fill="#276749" stroke="#1C4532" stroke-width="1.5"/>
+  <text x="527" y="262" font-size="11" fill="white" font-weight="bold" text-anchor="middle">Reranker</text>
+  <text x="527" y="278" font-size="9" fill="#C6F6D5" text-anchor="middle">Cross-Encoder</text>
+  <text x="527" y="290" font-size="9" fill="#C6F6D5" text-anchor="middle">Cohere · BGE</text>
+
+  <!-- Arrow to Top-K -->
+  <line x1="582" y1="267" x2="610" y2="267" stroke="#276749" stroke-width="2"/>
+  <polygon points="610,262 620,267 610,272" fill="#276749"/>
+
+  <!-- Top-K Chunks box -->
+  <rect x="620" y="240" width="100" height="55" rx="8" fill="#276749" stroke="#1C4532" stroke-width="1.5"/>
+  <text x="670" y="262" font-size="11" fill="white" font-weight="bold" text-anchor="middle">Top-K Chunks</text>
+  <text x="670" y="278" font-size="9" fill="#C6F6D5" text-anchor="middle">k=3..10</text>
+  <text x="670" y="290" font-size="9" fill="#C6F6D5" text-anchor="middle">+ metadata</text>
+
+  <!-- Arrow to LLM -->
+  <line x1="720" y1="267" x2="748" y2="267" stroke="#E65100" stroke-width="2"/>
+  <polygon points="748,262 758,267 748,272" fill="#E65100"/>
+
+  <!-- LLM box -->
+  <rect x="758" y="230" width="110" height="75" rx="8" fill="#E65100" stroke="#BF360C" stroke-width="1.5"/>
+  <text x="813" y="258" font-size="11" fill="white" font-weight="bold" text-anchor="middle">LLM</text>
+  <text x="813" y="274" font-size="9" fill="#FFE0B2" text-anchor="middle">GPT-4o · Claude</text>
+  <text x="813" y="286" font-size="9" fill="#FFE0B2" text-anchor="middle">Gemini · Llama</text>
+  <text x="813" y="298" font-size="9" fill="#FFE0B2" text-anchor="middle">+ System Prompt</text>
+
+  <!-- Arrow to Answer -->
+  <line x1="868" y1="267" x2="896" y2="267" stroke="#E65100" stroke-width="2"/>
+  <polygon points="896,262 906,267 896,272" fill="#E65100"/>
+
+  <!-- Answer box -->
+  <rect x="906" y="240" width="84" height="55" rx="8" fill="#E65100" stroke="#BF360C" stroke-width="1.5"/>
+  <text x="948" y="262" font-size="10" fill="white" font-weight="bold" text-anchor="middle">Answer +</text>
+  <text x="948" y="276" font-size="10" fill="white" font-weight="bold" text-anchor="middle">Citations</text>
+  <text x="948" y="290" font-size="9" fill="#FFE0B2" text-anchor="middle">[1][2][3]</text>
+
+  <!-- Context line from Top-K up to LLM with label -->
+  <line x1="670" y1="240" x2="670" y2="210" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="670" y1="210" x2="813" y2="210" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="813" y1="210" x2="813" y2="230" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="740" y="205" font-size="9" fill="#6B7280" text-anchor="middle">context injection</text>
+
+  <!-- Query also flows into LLM -->
+  <line x1="70" y1="295" x2="70" y2="345" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="70" y1="345" x2="813" y2="345" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="813" y1="345" x2="813" y2="305" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="440" y="358" font-size="9" fill="#6B7280" text-anchor="middle">original query (also passed to LLM)</text>
+
+  <!-- Title -->
+  <text x="500" y="395" font-size="10" fill="#9CA3AF" text-anchor="middle">Figure 6.3-A: Full RAG Pipeline with Hybrid Retrieval and Reranking</text>
+
+  <!-- Legend -->
+  <rect x="20" y="155" width="12" height="12" rx="2" fill="#2B6CB0"/>
+  <text x="36" y="165" font-size="9" fill="#374151">Ingestion</text>
+  <rect x="80" y="155" width="12" height="12" rx="2" fill="#276749"/>
+  <text x="96" y="165" font-size="9" fill="#374151">Retrieval</text>
+  <rect x="140" y="155" width="12" height="12" rx="2" fill="#E65100"/>
+  <text x="156" y="165" font-size="9" fill="#374151">Generation</text>
+  <line x1="200" y1="161" x2="220" y2="161" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="236" y="165" font-size="9" fill="#374151">Data flow</text>
+</svg>

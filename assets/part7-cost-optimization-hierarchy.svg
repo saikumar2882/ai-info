@@ -1,0 +1,64 @@
+<svg viewBox="0 0 700 520" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="520" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="350" y="36" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">LLM Cost-Reduction Techniques — Priority Hierarchy</text>
+  <text x="350" y="56" text-anchor="middle" font-size="11" fill="#666666">Implement top rows first; savings are approximate and stack multiplicatively</text>
+
+  <!-- Legend box -->
+  <rect x="520" y="70" width="165" height="110" rx="6" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+  <text x="602" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">Typical Savings Range</text>
+  <rect x="530" y="96" width="14" height="10" fill="#2ecc71" rx="2"/>
+  <text x="550" y="106" font-size="10" fill="#333">70%+ savings</text>
+  <rect x="530" y="112" width="14" height="10" fill="#27ae60" rx="2"/>
+  <text x="550" y="122" font-size="10" fill="#333">50–70% savings</text>
+  <rect x="530" y="128" width="14" height="10" fill="#f39c12" rx="2"/>
+  <text x="550" y="138" font-size="10" fill="#333">30–50% savings</text>
+  <rect x="530" y="144" width="14" height="10" fill="#e67e22" rx="2"/>
+  <text x="550" y="154" font-size="10" fill="#333">10–30% savings</text>
+  <rect x="530" y="160" width="14" height="10" fill="#e74c3c" rx="2"/>
+  <text x="550" y="170" font-size="10" fill="#333">5–20% savings</text>
+
+  <!-- Funnel-style bars, widening from top to bottom to indicate decreasing priority impact -->
+  <!-- Row 1: Model Routing / Cascades — highest impact -->
+  <rect x="60" y="76" width="440" height="52" rx="7" fill="#2ecc71"/>
+  <text x="280" y="97" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">1. Model Routing &amp; Cascades</text>
+  <text x="280" y="116" text-anchor="middle" font-size="11" fill="#e8f8f0">Route cheap queries to small models · 60–80% cost reduction</text>
+
+  <!-- Row 2: Spot / Preemptible GPUs -->
+  <rect x="60" y="138" width="440" height="52" rx="7" fill="#27ae60"/>
+  <text x="280" y="159" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">2. Spot / Preemptible GPU Instances</text>
+  <text x="280" y="178" text-anchor="middle" font-size="11" fill="#e8f5e9">Use preemptible VMs for serving · 50–80% infra savings</text>
+
+  <!-- Row 3: Semantic Caching -->
+  <rect x="60" y="200" width="440" height="52" rx="7" fill="#3498db"/>
+  <text x="280" y="221" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">3. Semantic &amp; Prefix Caching</text>
+  <text x="280" y="240" text-anchor="middle" font-size="11" fill="#ebf5fb">Deduplicate similar queries · 30–70% fewer API calls</text>
+
+  <!-- Row 4: Quantization -->
+  <rect x="60" y="262" width="440" height="52" rx="7" fill="#f39c12"/>
+  <text x="280" y="283" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">4. Quantization (INT4 / INT8 / FP8)</text>
+  <text x="280" y="302" text-anchor="middle" font-size="11" fill="#fef9e7">Shrink model memory · 30–50% more requests per GPU</text>
+
+  <!-- Row 5: Context Trimming -->
+  <rect x="60" y="324" width="440" height="52" rx="7" fill="#e67e22"/>
+  <text x="280" y="345" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">5. Context Trimming &amp; Compression</text>
+  <text x="280" y="364" text-anchor="middle" font-size="11" fill="#fdf2e9">Rolling window + LLMLingua · 10–30% token reduction</text>
+
+  <!-- Row 6: Batching -->
+  <rect x="60" y="386" width="440" height="52" rx="7" fill="#e74c3c"/>
+  <text x="280" y="407" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">6. Request Batching &amp; Throughput Tuning</text>
+  <text x="280" y="426" text-anchor="middle" font-size="11" fill="#fdedec">Amortize memory reads across batch · 10–20% throughput gain</text>
+
+  <!-- Row 7: Prompt Engineering -->
+  <rect x="60" y="448" width="440" height="44" rx="7" fill="#95a5a6"/>
+  <text x="280" y="466" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">7. Prompt Engineering &amp; Output Constraints</text>
+  <text x="280" y="483" text-anchor="middle" font-size="11" fill="#f2f3f4">Reduce tokens via concise prompts · 5–15% savings</text>
+
+  <!-- Left axis label -->
+  <text x="28" y="280" text-anchor="middle" font-size="11" fill="#888888" transform="rotate(-90, 28, 280)">Higher ROI — implement first</text>
+  <line x1="40" y1="76" x2="40" y2="492" stroke="#cccccc" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Bottom note -->
+  <text x="350" y="510" text-anchor="middle" font-size="10" fill="#999999">Savings are multiplicative when combined · Measure before and after each step</text>
+</svg>

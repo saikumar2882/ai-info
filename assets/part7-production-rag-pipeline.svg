@@ -1,0 +1,221 @@
+<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="1000" height="700" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="500" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a2e">Production RAG Pipeline — Full Architecture</text>
+
+  <!-- ===== DATA SOURCES (left column) ===== -->
+  <rect x="20" y="55" width="130" height="26" rx="4" fill="#e8f4fd" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="85" y="73" text-anchor="middle" font-size="11" fill="#1a1a2e">PDFs / Office Docs</text>
+
+  <rect x="20" y="90" width="130" height="26" rx="4" fill="#e8f4fd" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="85" y="108" text-anchor="middle" font-size="11" fill="#1a1a2e">Databases (SQL/NoSQL)</text>
+
+  <rect x="20" y="125" width="130" height="26" rx="4" fill="#e8f4fd" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="85" y="143" text-anchor="middle" font-size="11" fill="#1a1a2e">Web / APIs</text>
+
+  <rect x="20" y="160" width="130" height="26" rx="4" fill="#e8f4fd" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="85" y="178" text-anchor="middle" font-size="11" fill="#1a1a2e">Object Storage (S3)</text>
+
+  <text x="85" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#2980b9">Data Sources</text>
+
+  <!-- ===== INGESTION PIPELINE (top) ===== -->
+  <rect x="175" y="38" width="620" height="175" rx="6" fill="#fef9e7" stroke="#f39c12" stroke-width="2"/>
+  <text x="485" y="58" text-anchor="middle" font-size="13" font-weight="bold" fill="#e67e22">Ingestion Pipeline (Offline / Async)</text>
+
+  <!-- Ingestion steps -->
+  <rect x="190" y="68" width="110" height="50" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="245" y="89" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a1a2e">1. Parse</text>
+  <text x="245" y="104" text-anchor="middle" font-size="10" fill="#444">PDF/HTML/DOCX</text>
+  <text x="245" y="116" text-anchor="middle" font-size="9" fill="#888">unstructured.io</text>
+
+  <rect x="318" y="68" width="110" height="50" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="373" y="89" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a1a2e">2. Chunk</text>
+  <text x="373" y="104" text-anchor="middle" font-size="10" fill="#444">Fixed/Semantic</text>
+  <text x="373" y="116" text-anchor="middle" font-size="9" fill="#888">overlap=20%</text>
+
+  <rect x="446" y="68" width="110" height="50" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="501" y="89" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a1a2e">3. Embed</text>
+  <text x="501" y="104" text-anchor="middle" font-size="10" fill="#444">Batch encode</text>
+  <text x="501" y="116" text-anchor="middle" font-size="9" fill="#888">text-emb-3-small</text>
+
+  <rect x="574" y="68" width="110" height="50" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="629" y="89" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a1a2e">4. Upsert</text>
+  <text x="629" y="104" text-anchor="middle" font-size="10" fill="#444">Vector Store</text>
+  <text x="629" y="116" text-anchor="middle" font-size="9" fill="#888">+ metadata</text>
+
+  <rect x="702" y="68" width="80" height="50" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="742" y="89" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a1a2e">5. Index</text>
+  <text x="742" y="104" text-anchor="middle" font-size="10" fill="#444">HNSW / IVF</text>
+  <text x="742" y="116" text-anchor="middle" font-size="9" fill="#888">QDRANT</text>
+
+  <!-- Ingestion arrows -->
+  <line x1="300" y1="93" x2="318" y2="93" stroke="#e67e22" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+  <line x1="428" y1="93" x2="446" y2="93" stroke="#e67e22" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+  <line x1="556" y1="93" x2="574" y2="93" stroke="#e67e22" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+  <line x1="684" y1="93" x2="702" y2="93" stroke="#e67e22" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+
+  <!-- Metadata path -->
+  <text x="485" y="148" text-anchor="middle" font-size="11" fill="#555">Metadata (doc_id, source, hash, timestamp) → PostgreSQL</text>
+  <rect x="370" y="155" width="230" height="22" rx="3" fill="#eafaf1" stroke="#27ae60" stroke-width="1"/>
+  <text x="485" y="170" text-anchor="middle" font-size="10" fill="#27ae60">Hash-based change detection for incremental refresh</text>
+
+  <!-- Data source arrows to ingestion -->
+  <line x1="150" y1="68" x2="190" y2="86" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <line x1="150" y1="103" x2="190" y2="96" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <line x1="150" y1="138" x2="190" y2="100" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <line x1="150" y1="173" x2="190" y2="103" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- ===== ASYNC REFRESH QUEUE (right side) ===== -->
+  <rect x="820" y="38" width="160" height="175" rx="6" fill="#f0e6ff" stroke="#8e44ad" stroke-width="2"/>
+  <text x="900" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#8e44ad">Async Refresh</text>
+
+  <rect x="835" y="68" width="130" height="30" rx="4" fill="#d7bde2" stroke="#8e44ad" stroke-width="1"/>
+  <text x="900" y="88" text-anchor="middle" font-size="10" fill="#1a1a2e">Event Trigger</text>
+  <text x="900" y="98" text-anchor="middle" font-size="9" fill="#555">(S3 PUT / webhook)</text>
+
+  <line x1="900" y1="98" x2="900" y2="112" stroke="#8e44ad" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+  <rect x="835" y="112" width="130" height="28" rx="4" fill="#d7bde2" stroke="#8e44ad" stroke-width="1"/>
+  <text x="900" y="131" text-anchor="middle" font-size="10" fill="#1a1a2e">Kafka / SQS Queue</text>
+
+  <line x1="900" y1="140" x2="900" y2="154" stroke="#8e44ad" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+  <rect x="835" y="154" width="130" height="28" rx="4" fill="#d7bde2" stroke="#8e44ad" stroke-width="1"/>
+  <text x="900" y="168" text-anchor="middle" font-size="10" fill="#1a1a2e">Celery Workers</text>
+  <text x="900" y="180" text-anchor="middle" font-size="9" fill="#555">(parse+embed+upsert)</text>
+
+  <!-- Arrow from ingestion to refresh -->
+  <line x1="795" y1="93" x2="820" y2="93" stroke="#8e44ad" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-purple)"/>
+
+  <!-- ===== QUERY PIPELINE (middle) ===== -->
+  <rect x="175" y="235" width="620" height="185" rx="6" fill="#eaf2ff" stroke="#2c3e50" stroke-width="2"/>
+  <text x="485" y="255" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">Query Pipeline (Online / Sync)</text>
+
+  <!-- User query on left -->
+  <rect x="185" y="265" width="90" height="40" rx="5" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="230" y="282" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a1a2e">User Query</text>
+  <text x="230" y="296" text-anchor="middle" font-size="9" fill="#555">FastAPI /chat</text>
+
+  <rect x="293" y="265" width="85" height="40" rx="5" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="335" y="280" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a2e">Q. Embed</text>
+  <text x="335" y="293" text-anchor="middle" font-size="9" fill="#555">same model</text>
+  <text x="335" y="304" text-anchor="middle" font-size="9" fill="#888">as ingestion</text>
+
+  <rect x="396" y="265" width="85" height="40" rx="5" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="438" y="280" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a2e">Retrieve</text>
+  <text x="438" y="293" text-anchor="middle" font-size="9" fill="#555">ANN top-k=20</text>
+  <text x="438" y="304" text-anchor="middle" font-size="9" fill="#888">+ BM25 hybrid</text>
+
+  <rect x="499" y="265" width="85" height="40" rx="5" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="541" y="280" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a2e">Rerank</text>
+  <text x="541" y="293" text-anchor="middle" font-size="9" fill="#555">cross-encoder</text>
+  <text x="541" y="304" text-anchor="middle" font-size="9" fill="#888">top-k=5</text>
+
+  <rect x="602" y="265" width="85" height="40" rx="5" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="644" y="280" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a2e">LLM</text>
+  <text x="644" y="293" text-anchor="middle" font-size="9" fill="#555">via Gateway</text>
+  <text x="644" y="304" text-anchor="middle" font-size="9" fill="#888">GPT-4o/Claude</text>
+
+  <rect x="705" y="265" width="80" height="40" rx="5" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="745" y="282" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a1a2e">Response</text>
+  <text x="745" y="296" text-anchor="middle" font-size="9" fill="#555">+ citations</text>
+
+  <!-- Query pipeline arrows -->
+  <line x1="275" y1="285" x2="293" y2="285" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="378" y1="285" x2="396" y2="285" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="481" y1="285" x2="499" y2="285" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="584" y1="285" x2="602" y2="285" stroke="#2c3e50" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="687" y1="285" x2="705" y2="285" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Guardrails layer -->
+  <rect x="190" y="320" width="600" height="28" rx="4" fill="#fdecea" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="300" y="334" text-anchor="middle" font-size="10" font-weight="bold" fill="#e74c3c">INPUT GUARDRAIL</text>
+  <text x="300" y="344" text-anchor="middle" font-size="9" fill="#c0392b">PII / injection detect</text>
+  <text x="540" y="334" text-anchor="middle" font-size="10" font-weight="bold" fill="#e74c3c">OUTPUT GUARDRAIL</text>
+  <text x="540" y="344" text-anchor="middle" font-size="9" fill="#c0392b">toxicity / hallucination filter</text>
+
+  <!-- Redis cache annotation -->
+  <rect x="290" y="357" width="400" height="24" rx="3" fill="#fdfefe" stroke="#95a5a6" stroke-width="1"/>
+  <text x="490" y="374" text-anchor="middle" font-size="10" fill="#555">Redis semantic cache: exact + approx query dedup → skip embed+retrieve+LLM on cache hit</text>
+
+  <!-- ===== INFRASTRUCTURE ROW (bottom) ===== -->
+  <text x="500" y="448" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">Infrastructure Layer</text>
+
+  <rect x="20" y="458" width="145" height="65" rx="6" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.5"/>
+  <text x="92" y="476" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">LLM Gateway</text>
+  <text x="92" y="491" text-anchor="middle" font-size="10" fill="#555">LiteLLM / Portkey</text>
+  <text x="92" y="504" text-anchor="middle" font-size="9" fill="#888">rate-limit, fallback,</text>
+  <text x="92" y="516" text-anchor="middle" font-size="9" fill="#888">cost tracking</text>
+
+  <rect x="180" y="458" width="145" height="65" rx="6" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.5"/>
+  <text x="252" y="476" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">Vector DB</text>
+  <text x="252" y="491" text-anchor="middle" font-size="10" fill="#555">Qdrant / Pinecone</text>
+  <text x="252" y="504" text-anchor="middle" font-size="9" fill="#888">HNSW index,</text>
+  <text x="252" y="516" text-anchor="middle" font-size="9" fill="#888">metadata filters</text>
+
+  <rect x="340" y="458" width="145" height="65" rx="6" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.5"/>
+  <text x="412" y="476" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">Redis Cache</text>
+  <text x="412" y="491" text-anchor="middle" font-size="10" fill="#555">Session + Semantic</text>
+  <text x="412" y="504" text-anchor="middle" font-size="9" fill="#888">TTL=3600s,</text>
+  <text x="412" y="516" text-anchor="middle" font-size="9" fill="#888">cosine sim threshold</text>
+
+  <rect x="500" y="458" width="145" height="65" rx="6" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.5"/>
+  <text x="572" y="476" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">PostgreSQL</text>
+  <text x="572" y="491" text-anchor="middle" font-size="10" fill="#555">Metadata Store</text>
+  <text x="572" y="504" text-anchor="middle" font-size="9" fill="#888">doc registry,</text>
+  <text x="572" y="516" text-anchor="middle" font-size="9" fill="#888">chunk hashes</text>
+
+  <rect x="660" y="458" width="145" height="65" rx="6" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.5"/>
+  <text x="732" y="476" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">Observability</text>
+  <text x="732" y="491" text-anchor="middle" font-size="10" fill="#555">Prometheus/Grafana</text>
+  <text x="732" y="504" text-anchor="middle" font-size="9" fill="#888">Langfuse traces,</text>
+  <text x="732" y="516" text-anchor="middle" font-size="9" fill="#888">p99 latency / cost</text>
+
+  <rect x="820" y="458" width="150" height="65" rx="6" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.5"/>
+  <text x="895" y="476" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">Autoscaler</text>
+  <text x="895" y="491" text-anchor="middle" font-size="10" fill="#555">KEDA + HPA</text>
+  <text x="895" y="504" text-anchor="middle" font-size="9" fill="#888">queue-depth scaling,</text>
+  <text x="895" y="516" text-anchor="middle" font-size="9" fill="#888">GPU node pools</text>
+
+  <!-- ===== FAILURE MODES (bottom) ===== -->
+  <rect x="20" y="543" width="960" height="80" rx="6" fill="#fff8f8" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="500" y="562" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">Key Failure Modes per Stage</text>
+  <text x="50" y="580" font-size="10" fill="#c0392b">Parse: corrupt PDFs, encoding errors</text>
+  <text x="50" y="595" font-size="10" fill="#c0392b">Chunk: over/under-splitting, lost context</text>
+  <text x="260" y="580" font-size="10" fill="#c0392b">Embed: model version drift, OOM batches</text>
+  <text x="260" y="595" font-size="10" fill="#c0392b">Upsert: partial writes, duplicate vectors</text>
+  <text x="500" y="580" font-size="10" fill="#c0392b">Retrieve: empty results, stale index</text>
+  <text x="500" y="595" font-size="10" fill="#c0392b">Rerank: latency spike, score inversion</text>
+  <text x="720" y="580" font-size="10" fill="#c0392b">LLM: timeout, hallucination, cost overrun</text>
+  <text x="720" y="595" font-size="10" fill="#c0392b">Cache: cold start miss, stale hit TTL</text>
+
+  <!-- Vertical arrow from ingestion to query pipeline -->
+  <line x1="485" y1="213" x2="485" y2="235" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+  <text x="510" y="228" font-size="9" fill="#888">index ready</text>
+
+  <!-- Arrow from query pipeline to infra -->
+  <line x1="485" y1="420" x2="485" y2="448" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+
+  <!-- Arrowhead defs -->
+  <defs>
+    <marker id="arr-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#e67e22"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#2980b9"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#8e44ad"/>
+    </marker>
+    <marker id="arr-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#2c3e50"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
+    </marker>
+    <marker id="arr-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
+    </marker>
+  </defs>
+</svg>

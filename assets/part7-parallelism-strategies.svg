@@ -1,0 +1,199 @@
+<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="900" height="500" fill="#ffffff"/>
+  <!-- Title -->
+  <text x="450" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">Distributed Training Parallelism Strategies</text>
+
+  <!-- ======================== Panel 1: Data Parallelism ======================== -->
+  <rect x="15" y="42" width="275" height="360" rx="10" fill="#eef4ff" stroke="#4a90d9" stroke-width="2"/>
+  <text x="152" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c5f8a">Data Parallelism (DP)</text>
+
+  <!-- Full model on each GPU, different data shard -->
+  <!-- GPU 0 -->
+  <rect x="30" y="74" width="115" height="90" rx="6" fill="#4a90d9" stroke="#2c5f8a" stroke-width="1.5"/>
+  <text x="87" y="94" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">GPU 0</text>
+  <rect x="38" y="100" width="99" height="14" rx="3" fill="#fff" fill-opacity="0.3"/>
+  <text x="87" y="111" text-anchor="middle" font-size="8" fill="#fff">Full Model Copy</text>
+  <rect x="38" y="118" width="99" height="14" rx="3" fill="#ffe082" fill-opacity="0.8"/>
+  <text x="87" y="129" text-anchor="middle" font-size="8" fill="#333">Batch shard 0</text>
+  <rect x="38" y="136" width="99" height="20" rx="3" fill="#fff" fill-opacity="0.15"/>
+  <text x="87" y="150" text-anchor="middle" font-size="8" fill="#ddd">Grads → all-reduce</text>
+
+  <!-- GPU 1 -->
+  <rect x="155" y="74" width="115" height="90" rx="6" fill="#4a90d9" stroke="#2c5f8a" stroke-width="1.5"/>
+  <text x="212" y="94" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">GPU 1</text>
+  <rect x="163" y="100" width="99" height="14" rx="3" fill="#fff" fill-opacity="0.3"/>
+  <text x="212" y="111" text-anchor="middle" font-size="8" fill="#fff">Full Model Copy</text>
+  <rect x="163" y="118" width="99" height="14" rx="3" fill="#ffe082" fill-opacity="0.8"/>
+  <text x="212" y="129" text-anchor="middle" font-size="8" fill="#333">Batch shard 1</text>
+  <rect x="163" y="136" width="99" height="20" rx="3" fill="#fff" fill-opacity="0.15"/>
+  <text x="212" y="150" text-anchor="middle" font-size="8" fill="#ddd">Grads → all-reduce</text>
+
+  <!-- All-Reduce label between them -->
+  <line x1="87" y1="164" x2="87" y2="185" stroke="#2c5f8a" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="212" y1="164" x2="212" y2="185" stroke="#2c5f8a" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="55" y="185" width="177" height="26" rx="5" fill="#2c5f8a" fill-opacity="0.15" stroke="#2c5f8a" stroke-width="1"/>
+  <text x="143" y="202" text-anchor="middle" font-size="9" fill="#2c5f8a" font-weight="bold">All-Reduce Gradients</text>
+
+  <!-- Dataset split -->
+  <rect x="30" y="228" width="245" height="22" rx="4" fill="#ffe082" stroke="#b07800" stroke-width="1"/>
+  <text x="152" y="243" text-anchor="middle" font-size="9" fill="#7b4f00">Full Dataset  →  shard 0 | shard 1 | … | shard N</text>
+
+  <!-- Notes -->
+  <text x="152" y="268" text-anchor="middle" font-size="9" fill="#333">Simplest strategy — all GPUs have</text>
+  <text x="152" y="281" text-anchor="middle" font-size="9" fill="#333">full model weights. Bottleneck:</text>
+  <text x="152" y="294" text-anchor="middle" font-size="9" fill="#333">model must fit on 1 GPU. Comm:</text>
+  <text x="152" y="307" text-anchor="middle" font-size="9" fill="#2c5f8a" font-weight="bold">2(N-1)/N × model_size per step</text>
+  <text x="152" y="323" text-anchor="middle" font-size="9" fill="#555">DDP / PyTorch FSDP / Horovod</text>
+  <rect x="30" y="333" width="245" height="22" rx="4" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+  <text x="152" y="348" text-anchor="middle" font-size="8" fill="#1c5235">Best when: model fits on 1 GPU, large batch</text>
+
+  <!-- ======================== Panel 2: Tensor Parallelism ======================== -->
+  <rect x="310" y="42" width="275" height="360" rx="10" fill="#f3f0ff" stroke="#6b46c1" stroke-width="2"/>
+  <text x="447" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#44337a">Tensor Parallelism (TP)</text>
+
+  <!-- Single layer split across 2 GPUs (column-parallel) -->
+  <text x="447" y="80" text-anchor="middle" font-size="9" fill="#555">Layer weight matrix split column-wise across GPUs</text>
+
+  <!-- Weight matrix GPU 0 -->
+  <rect x="325" y="88" width="115" height="90" rx="6" fill="#6b46c1" stroke="#44337a" stroke-width="1.5"/>
+  <text x="382" y="106" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">GPU 0</text>
+  <rect x="333" y="112" width="99" height="30" rx="3" fill="#fff" fill-opacity="0.25"/>
+  <text x="382" y="131" text-anchor="middle" font-size="8" fill="#fff">W[:, 0:d/2]</text>
+  <text x="382" y="143" text-anchor="middle" font-size="8" fill="#ddd">(left columns)</text>
+  <rect x="333" y="148" width="99" height="22" rx="3" fill="#fff" fill-opacity="0.15"/>
+  <text x="382" y="163" text-anchor="middle" font-size="8" fill="#ddd">partial output Y0</text>
+
+  <!-- Weight matrix GPU 1 -->
+  <rect x="450" y="88" width="115" height="90" rx="6" fill="#6b46c1" stroke="#44337a" stroke-width="1.5"/>
+  <text x="507" y="106" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">GPU 1</text>
+  <rect x="458" y="112" width="99" height="30" rx="3" fill="#fff" fill-opacity="0.25"/>
+  <text x="507" y="131" text-anchor="middle" font-size="8" fill="#fff">W[:, d/2:d]</text>
+  <text x="507" y="143" text-anchor="middle" font-size="8" fill="#ddd">(right columns)</text>
+  <rect x="458" y="148" width="99" height="22" rx="3" fill="#fff" fill-opacity="0.15"/>
+  <text x="507" y="163" text-anchor="middle" font-size="8" fill="#ddd">partial output Y1</text>
+
+  <!-- All-Gather -->
+  <line x1="382" y1="178" x2="382" y2="196" stroke="#44337a" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="507" y1="178" x2="507" y2="196" stroke="#44337a" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="348" y="196" width="190" height="24" rx="5" fill="#44337a" fill-opacity="0.15" stroke="#44337a" stroke-width="1"/>
+  <text x="443" y="212" text-anchor="middle" font-size="9" fill="#44337a" font-weight="bold">All-Gather → Y = Y0 concat Y1</text>
+
+  <!-- Input broadcast -->
+  <rect x="325" y="232" width="240" height="20" rx="4" fill="#e9d8fd" stroke="#6b46c1" stroke-width="1"/>
+  <text x="445" y="246" text-anchor="middle" font-size="9" fill="#44337a">Same input X broadcast to both GPUs</text>
+
+  <text x="447" y="268" text-anchor="middle" font-size="9" fill="#333">Splits weight matrices across GPUs.</text>
+  <text x="447" y="281" text-anchor="middle" font-size="9" fill="#333">Each GPU computes partial results;</text>
+  <text x="447" y="294" text-anchor="middle" font-size="9" fill="#333">all-reduce/all-gather per layer.</text>
+  <text x="447" y="307" text-anchor="middle" font-size="9" fill="#6b46c1" font-weight="bold">Comm: 2 × activation_size per layer</text>
+  <text x="447" y="320" text-anchor="middle" font-size="9" fill="#555">Requires fast NVLink. Megatron-LM style.</text>
+  <rect x="325" y="333" width="245" height="22" rx="4" fill="#e9d8fd" stroke="#6b46c1" stroke-width="1"/>
+  <text x="447" y="348" text-anchor="middle" font-size="8" fill="#44337a">Best when: huge layers, within-node (NVLink)</text>
+
+  <!-- ======================== Panel 3: Pipeline Parallelism ======================== -->
+  <rect x="605" y="42" width="280" height="360" rx="10" fill="#fff3e0" stroke="#c05621" stroke-width="2"/>
+  <text x="745" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#7b3a15">Pipeline Parallelism (PP)</text>
+
+  <!-- 4 stages across 4 GPUs, micro-batches -->
+  <text x="745" y="78" text-anchor="middle" font-size="9" fill="#555">Model split into stages; micro-batches fill the pipe</text>
+
+  <!-- GPU/Stage boxes -->
+  <rect x="620" y="86" width="58" height="52" rx="5" fill="#c05621" stroke="#7b3a15" stroke-width="1.5"/>
+  <text x="649" y="106" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">GPU 0</text>
+  <text x="649" y="119" text-anchor="middle" font-size="8" fill="#feebc8">Layers</text>
+  <text x="649" y="130" text-anchor="middle" font-size="8" fill="#feebc8">0–5</text>
+
+  <line x1="678" y1="112" x2="695" y2="112" stroke="#7b3a15" stroke-width="1.5" marker-end="url(#arrBrown)"/>
+
+  <rect x="695" y="86" width="58" height="52" rx="5" fill="#c05621" stroke="#7b3a15" stroke-width="1.5"/>
+  <text x="724" y="106" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">GPU 1</text>
+  <text x="724" y="119" text-anchor="middle" font-size="8" fill="#feebc8">Layers</text>
+  <text x="724" y="130" text-anchor="middle" font-size="8" fill="#feebc8">6–11</text>
+
+  <line x1="753" y1="112" x2="770" y2="112" stroke="#7b3a15" stroke-width="1.5" marker-end="url(#arrBrown)"/>
+
+  <rect x="770" y="86" width="58" height="52" rx="5" fill="#c05621" stroke="#7b3a15" stroke-width="1.5"/>
+  <text x="799" y="106" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">GPU 2</text>
+  <text x="799" y="119" text-anchor="middle" font-size="8" fill="#feebc8">Layers</text>
+  <text x="799" y="130" text-anchor="middle" font-size="8" fill="#feebc8">12–17</text>
+
+  <line x1="828" y1="112" x2="845" y2="112" stroke="#7b3a15" stroke-width="1.5" marker-end="url(#arrBrown)"/>
+
+  <rect x="845" y="86" width="32" height="52" rx="5" fill="#c05621" stroke="#7b3a15" stroke-width="1.5"/>
+  <text x="861" y="106" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">GPU 3</text>
+  <text x="861" y="119" text-anchor="middle" font-size="7" fill="#feebc8">18–23</text>
+
+  <!-- Micro-batch timeline -->
+  <text x="745" y="158" text-anchor="middle" font-size="9" fill="#7b3a15" font-weight="bold">Micro-batch schedule (time →)</text>
+  <!-- Time axis -->
+  <line x1="620" y1="168" x2="875" y2="168" stroke="#ccc" stroke-width="1"/>
+  <!-- mb tiles: each row = GPU, each col = time slot -->
+  <!-- GPU 0 row -->
+  <rect x="622" y="170" width="38" height="16" rx="2" fill="#f6ad55" stroke="#c05621" stroke-width="0.5"/>
+  <text x="641" y="181" text-anchor="middle" font-size="7" fill="#333">mb1</text>
+  <rect x="662" y="170" width="38" height="16" rx="2" fill="#f6ad55" stroke="#c05621" stroke-width="0.5"/>
+  <text x="681" y="181" text-anchor="middle" font-size="7" fill="#333">mb2</text>
+  <rect x="702" y="170" width="38" height="16" rx="2" fill="#f6ad55" stroke="#c05621" stroke-width="0.5"/>
+  <text x="721" y="181" text-anchor="middle" font-size="7" fill="#333">mb3</text>
+  <rect x="742" y="170" width="38" height="16" rx="2" fill="#f6ad55" stroke="#c05621" stroke-width="0.5"/>
+  <text x="761" y="181" text-anchor="middle" font-size="7" fill="#333">mb4</text>
+  <!-- GPU 1 row (offset 1) -->
+  <rect x="662" y="190" width="38" height="16" rx="2" fill="#fc8181" stroke="#c05621" stroke-width="0.5"/>
+  <text x="681" y="201" text-anchor="middle" font-size="7" fill="#333">mb1</text>
+  <rect x="702" y="190" width="38" height="16" rx="2" fill="#fc8181" stroke="#c05621" stroke-width="0.5"/>
+  <text x="721" y="201" text-anchor="middle" font-size="7" fill="#333">mb2</text>
+  <rect x="742" y="190" width="38" height="16" rx="2" fill="#fc8181" stroke="#c05621" stroke-width="0.5"/>
+  <text x="761" y="201" text-anchor="middle" font-size="7" fill="#333">mb3</text>
+  <rect x="782" y="190" width="38" height="16" rx="2" fill="#fc8181" stroke="#c05621" stroke-width="0.5"/>
+  <text x="801" y="201" text-anchor="middle" font-size="7" fill="#333">mb4</text>
+  <!-- GPU 2 row (offset 2) -->
+  <rect x="702" y="210" width="38" height="16" rx="2" fill="#68d391" stroke="#2f855a" stroke-width="0.5"/>
+  <text x="721" y="221" text-anchor="middle" font-size="7" fill="#333">mb1</text>
+  <rect x="742" y="210" width="38" height="16" rx="2" fill="#68d391" stroke="#2f855a" stroke-width="0.5"/>
+  <text x="761" y="221" text-anchor="middle" font-size="7" fill="#333">mb2</text>
+  <rect x="782" y="210" width="38" height="16" rx="2" fill="#68d391" stroke="#2f855a" stroke-width="0.5"/>
+  <text x="801" y="221" text-anchor="middle" font-size="7" fill="#333">mb3</text>
+  <rect x="822" y="210" width="38" height="16" rx="2" fill="#68d391" stroke="#2f855a" stroke-width="0.5"/>
+  <text x="841" y="221" text-anchor="middle" font-size="7" fill="#333">mb4</text>
+  <!-- GPU 3 row (offset 3) -->
+  <rect x="742" y="230" width="38" height="16" rx="2" fill="#76e4f7" stroke="#0987a0" stroke-width="0.5"/>
+  <text x="761" y="241" text-anchor="middle" font-size="7" fill="#333">mb1</text>
+  <rect x="782" y="230" width="38" height="16" rx="2" fill="#76e4f7" stroke="#0987a0" stroke-width="0.5"/>
+  <text x="801" y="241" text-anchor="middle" font-size="7" fill="#333">mb2</text>
+  <rect x="822" y="230" width="38" height="16" rx="2" fill="#76e4f7" stroke="#0987a0" stroke-width="0.5"/>
+  <text x="841" y="241" text-anchor="middle" font-size="7" fill="#333">mb3</text>
+  <rect x="862" y="230" width="8" height="16" rx="2" fill="#76e4f7" stroke="#0987a0" stroke-width="0.5"/>
+  <!-- Bubble annotation -->
+  <rect x="622" y="190" width="37" height="56" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="640" y="209" text-anchor="middle" font-size="7" fill="#92400e">bubble</text>
+  <text x="640" y="221" text-anchor="middle" font-size="7" fill="#92400e">(p-1)</text>
+  <text x="640" y="233" text-anchor="middle" font-size="7" fill="#92400e">slots</text>
+  <text x="640" y="245" text-anchor="middle" font-size="7" fill="#92400e">idle</text>
+
+  <text x="745" y="264" text-anchor="middle" font-size="9" fill="#333">Bubble fraction = (p-1)/(m+p-1)</text>
+  <text x="745" y="277" text-anchor="middle" font-size="9" fill="#555">p = pipeline stages, m = micro-batches</text>
+  <text x="745" y="290" text-anchor="middle" font-size="9" fill="#c05621" font-weight="bold">Comm: activation tensor size at boundaries</text>
+  <text x="745" y="303" text-anchor="middle" font-size="9" fill="#555">GPipe, PipeDream, Megatron-LM 1F1B</text>
+
+  <rect x="620" y="333" width="245" height="22" rx="4" fill="#feebc8" stroke="#c05621" stroke-width="1"/>
+  <text x="742" y="348" text-anchor="middle" font-size="8" fill="#7b3a15">Best when: model too deep for TP; across nodes</text>
+
+  <!-- Row labels for micro-batch grid -->
+  <text x="616" y="181" text-anchor="end" font-size="7" fill="#555">G0</text>
+  <text x="616" y="201" text-anchor="end" font-size="7" fill="#555">G1</text>
+  <text x="616" y="221" text-anchor="end" font-size="7" fill="#555">G2</text>
+  <text x="616" y="241" text-anchor="end" font-size="7" fill="#555">G3</text>
+
+  <!-- Footer note -->
+  <rect x="15" y="415" width="870" height="72" rx="6" fill="#f9f9f9" stroke="#ddd" stroke-width="1"/>
+  <text x="450" y="432" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">Combining Strategies: 3D / 4D Parallelism</text>
+  <text x="450" y="448" text-anchor="middle" font-size="9" fill="#555">Large-scale training combines all three: DP across node groups, TP within a node (fast NVLink), PP across nodes.</text>
+  <text x="450" y="462" text-anchor="middle" font-size="9" fill="#555">4D adds Sequence Parallelism (SP) for ultra-long contexts. Example: GPT-3 used 8-way TP + 8-way PP + DP.</text>
+  <text x="450" y="476" text-anchor="middle" font-size="9" fill="#555">FSDP / ZeRO can replace or augment DP by sharding optimizer states, gradients, and parameters across the DP group.</text>
+
+  <defs>
+    <marker id="arrBrown" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#7b3a15"/>
+    </marker>
+  </defs>
+</svg>

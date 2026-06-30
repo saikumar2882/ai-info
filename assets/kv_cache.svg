@@ -1,0 +1,44 @@
+<svg viewBox="0 0 860 470" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+<defs><marker id="ar4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#475569"/></marker></defs>
+<rect width="860" height="470" fill="#ffffff"/>
+<text x="430" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">The KV cache: why generating each next word is cheap</text>
+<text x="430" y="46" text-anchor="middle" font-size="11.5" fill="#475569">store each token's Keys &amp; Values once, then reuse them for every future token</text>
+
+<!-- prefill -->
+<rect x="20" y="60" width="820" height="170" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="40" y="82" font-size="13" font-weight="700" fill="#3730a3">1) PREFILL — process the whole prompt in parallel (compute-bound)</text>
+<text x="40" y="102" font-size="11" fill="#475569">prompt: "The cat sat on the"  → compute K,V for every token and SAVE them in the cache</text>
+<g font-size="11">
+<rect x="40" y="116" width="150" height="96" rx="6" fill="#fff" stroke="#6366f1"/><text x="115" y="136" text-anchor="middle" font-weight="600">attention</text><text x="115" y="156" text-anchor="middle" font-size="10" fill="#64748b">over all 5 tokens</text><text x="115" y="178" text-anchor="middle" font-size="10" fill="#64748b">produces K,V</text><text x="115" y="196" text-anchor="middle" font-size="10" fill="#64748b">for each token</text>
+<line x1="190" y1="164" x2="228" y2="164" stroke="#475569" stroke-width="1.5" marker-end="url(#ar4)"/>
+</g>
+<text x="250" y="130" font-size="11" font-weight="600" fill="#1e293b">KV cache (per layer)</text>
+<g font-size="10">
+<rect x="250" y="138" width="92" height="64" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="296" y="158" text-anchor="middle">K,V: The</text><text x="296" y="176" text-anchor="middle">K,V: cat</text><text x="296" y="194" text-anchor="middle">K,V: sat</text>
+<rect x="346" y="138" width="92" height="64" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="392" y="167" text-anchor="middle">K,V: on</text><text x="392" y="185" text-anchor="middle">K,V: the</text>
+</g>
+<text x="470" y="150" font-size="11" fill="#475569">first new token</text>
+<text x="470" y="166" font-size="11" font-weight="700" fill="#16a34a">→ " mat"</text>
+<text x="640" y="140" font-size="10.5" fill="#94a3b8">cost grows with prompt length;</text>
+<text x="640" y="156" font-size="10.5" fill="#94a3b8">done ONCE up front.</text>
+
+<!-- decode -->
+<rect x="20" y="244" width="820" height="206" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<text x="40" y="266" font-size="13" font-weight="700" fill="#065f46">2) DECODE — generate one token at a time (memory-bandwidth-bound)</text>
+<text x="40" y="286" font-size="11" fill="#475569">for the NEW token, compute only ITS Q,K,V; read all cached K,V; append the new K,V</text>
+
+<g font-size="10.5">
+<rect x="40" y="300" width="140" height="58" rx="6" fill="#fff" stroke="#10b981"/><text x="110" y="324" text-anchor="middle" font-weight="600">step: " mat"</text><text x="110" y="344" text-anchor="middle" font-size="10" fill="#64748b">compute Q,K,V for "mat" only</text>
+<line x1="180" y1="329" x2="214" y2="329" stroke="#475569" stroke-width="1.5" marker-end="url(#ar4)"/>
+<rect x="216" y="300" width="250" height="58" rx="6" fill="#d1fae5" stroke="#10b981"/><text x="341" y="320" text-anchor="middle" font-weight="600">attention( Q_mat , cached K,V )</text><text x="341" y="340" text-anchor="middle" font-size="10" fill="#64748b">reuse 5 old K,V — DON'T recompute them</text>
+<line x1="466" y1="329" x2="500" y2="329" stroke="#475569" stroke-width="1.5" marker-end="url(#ar4)"/>
+<rect x="502" y="300" width="150" height="58" rx="6" fill="#fff" stroke="#10b981"/><text x="577" y="324" text-anchor="middle" font-weight="600">append K,V: mat</text><text x="577" y="344" text-anchor="middle" font-size="10" fill="#64748b">cache now has 6</text>
+<line x1="652" y1="329" x2="686" y2="329" stroke="#475569" stroke-width="1.5" marker-end="url(#ar4)"/>
+<rect x="688" y="300" width="140" height="58" rx="6" fill="#fff" stroke="#16a34a"/><text x="758" y="324" text-anchor="middle" font-weight="700" fill="#16a34a">next → " and"</text><text x="758" y="344" text-anchor="middle" font-size="10" fill="#64748b">repeat…</text>
+</g>
+
+<rect x="40" y="372" width="788" height="64" rx="6" fill="#fff" stroke="#a7f3d0"/>
+<text x="54" y="392" font-size="11" fill="#334155">Without cache: step t re-attends over all t tokens → total work ∝ n²  (re-doing everything each step).</text>
+<text x="54" y="410" font-size="11" fill="#334155">With cache: step t does O(t) work (one new query vs. cached keys) → generation is far faster.</text>
+<text x="54" y="428" font-size="11" fill="#334155">Cost: the cache grows with sequence length × batch → it dominates GPU memory (why GQA + PagedAttention exist).</text>
+</svg>

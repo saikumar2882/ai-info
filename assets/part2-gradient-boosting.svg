@@ -1,0 +1,56 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="360" fill="#ffffff"/>
+  <text x="360" y="24" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#222">Gradient Boosting — Sequential Residual Fitting</text>
+
+  <!-- Step 0: Initial prediction -->
+  <rect x="20" y="45" width="130" height="80" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="85" y="68" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1b5e20">F₀(x)</text>
+  <text x="85" y="84" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2e7d32">Mean(y)</text>
+  <text x="85" y="100" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2e7d32">initial guess</text>
+  <text x="85" y="118" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555">e.g., ŷ = 5.0</text>
+
+  <!-- Arrow 1 -->
+  <line x1="152" y1="85" x2="182" y2="85" stroke="#555" stroke-width="1.8"/>
+  <polygon points="182,85 174,80 174,90" fill="#555"/>
+  <!-- Residual step 1 -->
+  <rect x="183" y="45" width="130" height="80" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="248" y="68" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#bf360c">r₁ = y - F₀</text>
+  <text x="248" y="84" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#e65100">compute</text>
+  <text x="248" y="100" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#e65100">pseudo-residuals</text>
+  <text x="248" y="118" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555">-∂L/∂F₀(xᵢ)</text>
+
+  <!-- Arrow 2 -->
+  <line x1="315" y1="85" x2="345" y2="85" stroke="#555" stroke-width="1.8"/>
+  <polygon points="345,85 337,80 337,90" fill="#555"/>
+  <!-- Tree fit on residuals -->
+  <rect x="346" y="45" width="130" height="80" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="411" y="68" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0d47a1">h₁(x)</text>
+  <text x="411" y="84" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1565c0">fit tree to r₁</text>
+  <text x="411" y="100" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1565c0">shallow tree</text>
+  <text x="411" y="118" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555">max_depth=3</text>
+
+  <!-- Arrow 3 -->
+  <line x1="478" y1="85" x2="508" y2="85" stroke="#555" stroke-width="1.8"/>
+  <polygon points="508,85 500,80 500,90" fill="#555"/>
+  <!-- Update -->
+  <rect x="509" y="45" width="180" height="80" rx="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="599" y="68" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#4a148c">F₁ = F₀ + η·h₁</text>
+  <text x="599" y="84" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7b1fa2">update prediction</text>
+  <text x="599" y="100" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7b1fa2">η = learning rate</text>
+  <text x="599" y="118" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555">e.g., η = 0.1</text>
+
+  <!-- Repeat arrow (looping back) -->
+  <path d="M 599,125 C 599,165 248,165 248,125" fill="none" stroke="#27ae60" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <polygon points="248,125 242,133 252,135" fill="#27ae60"/>
+  <text x="425" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#27ae60">Repeat M times (e.g. M=100 trees)</text>
+
+  <!-- Final model -->
+  <rect x="195" y="210" width="330" height="60" rx="8" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+  <text x="360" y="234" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1a237e">Final Model:</text>
+  <text x="360" y="258" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#3949ab">F_M(x) = Σ η·hₘ(x)  for m=1..M</text>
+
+  <!-- Key insight box -->
+  <rect x="60" y="295" width="600" height="50" rx="6" fill="#fffde7" stroke="#f57f17" stroke-width="1.5"/>
+  <text x="360" y="316" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#e65100">Key Insight: Each tree corrects the errors of all previous trees</text>
+  <text x="360" y="335" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#795548">Fitting to negative gradient = gradient descent in function space (Friedman 2001)</text>
+</svg>

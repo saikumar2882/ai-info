@@ -1,0 +1,44 @@
+<svg viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+<defs><marker id="ar8" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#475569"/></marker></defs>
+<rect width="880" height="420" fill="#ffffff"/>
+<text x="440" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Embeddings &amp; vector search (the engine of RAG)</text>
+
+<!-- ingestion -->
+<text x="40" y="62" font-size="12.5" font-weight="700" fill="#3730a3">Indexing (do once)</text>
+<rect x="40" y="74" width="120" height="40" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="100" y="98" text-anchor="middle" font-size="11">documents</text>
+<line x1="160" y1="94" x2="196" y2="94" stroke="#475569" stroke-width="1.5" marker-end="url(#ar8)"/>
+<rect x="198" y="74" width="110" height="40" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="253" y="92" text-anchor="middle" font-size="11">chunk into</text><text x="253" y="106" text-anchor="middle" font-size="10" fill="#64748b">passages</text>
+<line x1="308" y1="94" x2="344" y2="94" stroke="#475569" stroke-width="1.5" marker-end="url(#ar8)"/>
+<rect x="346" y="74" width="120" height="40" rx="6" fill="#fff7ed" stroke="#f59e0b"/><text x="406" y="92" text-anchor="middle" font-size="11">embedding</text><text x="406" y="106" text-anchor="middle" font-size="10" fill="#64748b">model → vectors</text>
+<line x1="466" y1="94" x2="502" y2="94" stroke="#475569" stroke-width="1.5" marker-end="url(#ar8)"/>
+<rect x="504" y="74" width="150" height="40" rx="6" fill="#ecfdf5" stroke="#10b981"/><text x="579" y="92" text-anchor="middle" font-size="11">vector database</text><text x="579" y="106" text-anchor="middle" font-size="9.5" fill="#64748b">ANN index (HNSW)</text>
+
+<!-- vector space -->
+<text x="230" y="160" font-size="12.5" font-weight="700" fill="#0f172a">Meaning becomes geometry: similar text → nearby vectors</text>
+<rect x="40" y="172" width="380" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-size="10">
+<circle cx="120" cy="230" r="6" fill="#6366f1"/><text x="132" y="234" fill="#3730a3">"refund policy"</text>
+<circle cx="150" cy="258" r="6" fill="#6366f1"/><text x="162" y="262" fill="#3730a3">"how to get money back"</text>
+<circle cx="135" cy="285" r="6" fill="#6366f1"/><text x="147" y="289" fill="#3730a3">"return an item"</text>
+<circle cx="330" cy="350" r="6" fill="#ef4444"/><text x="250" y="354" fill="#b91c1c">"reset my password"</text>
+<circle cx="350" cy="320" r="6" fill="#ef4444"/><text x="270" y="324" fill="#b91c1c">"login problem"</text>
+<polygon points="150,255 152,250 156,253" fill="#16a34a"/>
+<circle cx="138" cy="262" r="14" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="138" y="210" text-anchor="middle" fill="#16a34a" font-size="10">cluster of similar meaning</text>
+</g>
+<text x="230" y="384" text-anchor="middle" font-size="9.5" fill="#64748b">(2-D sketch of a high-dimensional space; closeness = cosine similarity)</text>
+
+<!-- query path -->
+<text x="640" y="160" font-size="12.5" font-weight="700" fill="#065f46">Querying (per request)</text>
+<rect x="470" y="180" width="380" height="60" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+<text x="660" y="204" text-anchor="middle" font-size="11.5" fill="#1e293b">user query: "Can I send my order back?"</text>
+<text x="660" y="224" text-anchor="middle" font-size="10.5" fill="#64748b">→ embed the query with the SAME model</text>
+<line x1="660" y1="240" x2="660" y2="262" stroke="#475569" stroke-width="1.5" marker-end="url(#ar8)"/>
+<rect x="470" y="264" width="380" height="50" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+<text x="660" y="285" text-anchor="middle" font-size="11.5" fill="#1e293b">ANN search → nearest vectors</text>
+<text x="660" y="303" text-anchor="middle" font-size="10.5" fill="#64748b">top-k most similar chunks</text>
+<line x1="660" y1="314" x2="660" y2="336" stroke="#475569" stroke-width="1.5" marker-end="url(#ar8)"/>
+<rect x="470" y="338" width="380" height="56" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+<text x="660" y="360" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">retrieved: "return an item", "refund policy"</text>
+<text x="660" y="380" text-anchor="middle" font-size="10.5" fill="#64748b">→ fed into the LLM prompt as grounding context</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="420" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="350" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a2e">Model Cascade / Routing Architecture</text>
+  <text x="350" y="48" text-anchor="middle" font-size="11" fill="#666666">Route cheap queries to small models; escalate only when confidence is low</text>
+
+  <!-- ── INCOMING REQUEST ── -->
+  <rect x="270" y="64" width="160" height="44" rx="8" fill="#2c3e50" stroke="#1a252f" stroke-width="1.5"/>
+  <text x="350" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Incoming Request</text>
+  <text x="350" y="99" text-anchor="middle" font-size="10" fill="#bdc3c7">Any user query</text>
+
+  <!-- Arrow down -->
+  <line x1="350" y1="108" x2="350" y2="134" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ── ROUTER / CLASSIFIER ── -->
+  <rect x="245" y="134" width="210" height="44" rx="8" fill="#8e44ad" stroke="#6c3483" stroke-width="1.5"/>
+  <text x="350" y="152" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Query Complexity Classifier</text>
+  <text x="350" y="169" text-anchor="middle" font-size="10" fill="#e8daef">Light ML model or rule-based · ~$0.00001/req</text>
+
+  <!-- Arrow left (simple / easy) -->
+  <line x1="245" y1="156" x2="155" y2="156" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="196" y="148" text-anchor="middle" font-size="10" fill="#27ae60" font-weight="bold">Simple (~70%)</text>
+
+  <!-- Arrow right (complex / hard) -->
+  <line x1="455" y1="156" x2="545" y2="156" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="503" y="148" text-anchor="middle" font-size="10" fill="#e74c3c" font-weight="bold">Complex (~30%)</text>
+
+  <!-- ── SMALL MODEL ── -->
+  <rect x="50" y="196" width="160" height="52" rx="8" fill="#27ae60" stroke="#1e8449" stroke-width="1.5"/>
+  <text x="130" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Small / Cheap Model</text>
+  <text x="130" y="231" text-anchor="middle" font-size="10" fill="#e9f7ef">Haiku / GPT-4o-mini</text>
+  <text x="130" y="245" text-anchor="middle" font-size="10" fill="#e9f7ef">~$0.15–0.25 / 1M tokens</text>
+
+  <!-- Arrow down from small model -->
+  <line x1="130" y1="248" x2="130" y2="278" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ── QUALITY GATE ── -->
+  <rect x="50" y="278" width="160" height="44" rx="8" fill="#f39c12" stroke="#d68910" stroke-width="1.5"/>
+  <text x="130" y="296" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Quality Gate</text>
+  <text x="130" y="311" text-anchor="middle" font-size="10" fill="#fef9e7">Confidence ≥ threshold τ?</text>
+
+  <!-- Arrow: PASS → Return -->
+  <line x1="50" y1="300" x2="20" y2="300" stroke="#27ae60" stroke-width="2"/>
+  <line x1="20" y1="300" x2="20" y2="368" stroke="#27ae60" stroke-width="2"/>
+  <line x1="20" y1="368" x2="280" y2="368" stroke="#27ae60" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="26" y="340" font-size="9" fill="#27ae60" font-weight="bold">PASS</text>
+
+  <!-- Arrow: FAIL → escalate to large model -->
+  <line x1="130" y1="322" x2="130" y2="354" stroke="#e74c3c" stroke-width="2"/>
+  <line x1="130" y1="354" x2="570" y2="354" stroke="#e74c3c" stroke-width="2"/>
+  <line x1="570" y1="354" x2="570" y2="322" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <text x="350" y="348" text-anchor="middle" font-size="9" fill="#e74c3c" font-weight="bold">FAIL — escalate</text>
+
+  <!-- ── LARGE MODEL ── -->
+  <rect x="490" y="196" width="160" height="52" rx="8" fill="#e74c3c" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="570" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Large / Capable Model</text>
+  <text x="570" y="231" text-anchor="middle" font-size="10" fill="#fdedec">Sonnet 3.5 / GPT-4o</text>
+  <text x="570" y="245" text-anchor="middle" font-size="10" fill="#fdedec">~$3–10 / 1M tokens</text>
+
+  <!-- Arrow from large model → response box -->
+  <line x1="570" y1="248" x2="570" y2="368" stroke="#7f8c8d" stroke-width="2"/>
+  <line x1="570" y1="368" x2="440" y2="368" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ── FINAL RESPONSE ── -->
+  <rect x="280" y="346" width="160" height="44" rx="8" fill="#2c3e50" stroke="#1a252f" stroke-width="1.5"/>
+  <text x="360" y="364" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Final Response</text>
+  <text x="360" y="381" text-anchor="middle" font-size="10" fill="#bdc3c7">Returned to user</text>
+
+  <!-- Cost comparison box -->
+  <rect x="200" y="200" width="260" height="64" rx="6" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1"/>
+  <text x="330" y="218" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c3e50">Expected Cost per Request</text>
+  <text x="330" y="234" text-anchor="middle" font-size="10" fill="#555555">E[cost] = 0.70 × cost_small</text>
+  <text x="330" y="249" text-anchor="middle" font-size="10" fill="#555555">+ 0.30 × (cost_small + cost_large)</text>
+  <text x="330" y="261" text-anchor="middle" font-size="10" fill="#27ae60" font-weight="bold">≈ 40–60% cheaper than always using large</text>
+
+  <!-- Arrow defs -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
+    </marker>
+  </defs>
+
+  <!-- Bottom note -->
+  <text x="350" y="408" text-anchor="middle" font-size="10" fill="#999999">Classifier cost is negligible (&lt;0.1% of total) · Quality gate can be LLM-as-judge or confidence score</text>
+</svg>

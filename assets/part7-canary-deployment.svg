@@ -1,0 +1,95 @@
+<svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="400" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="350" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">Canary Deployment — Gradual Traffic Promotion</text>
+
+  <!-- ===== LOAD BALANCER ===== -->
+  <rect x="285" y="50" width="130" height="45" rx="8" fill="#d6eaf8" stroke="#2980b9" stroke-width="2"/>
+  <text x="350" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a5276">Load Balancer</text>
+  <text x="350" y="85" text-anchor="middle" font-size="10" fill="#2980b9">Nginx / Envoy / ALB</text>
+
+  <!-- ===== V1 STABLE ===== -->
+  <rect x="90" y="145" width="170" height="55" rx="8" fill="#d5f5e3" stroke="#1e8449" stroke-width="2"/>
+  <text x="175" y="166" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e8449">v1 — Stable</text>
+  <text x="175" y="182" text-anchor="middle" font-size="11" fill="#145a32">95% traffic</text>
+  <text x="175" y="194" text-anchor="middle" font-size="9" fill="#555">3 replicas · known perf</text>
+
+  <!-- ===== V2 CANARY ===== -->
+  <rect x="440" y="145" width="170" height="55" rx="8" fill="#fef9e7" stroke="#d4ac0d" stroke-width="2"/>
+  <text x="525" y="166" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a7d0a">v2 — Canary</text>
+  <text x="525" y="182" text-anchor="middle" font-size="11" fill="#7d6608">5% traffic</text>
+  <text x="525" y="194" text-anchor="middle" font-size="9" fill="#555">1 replica · new model</text>
+
+  <!-- Arrows from LB -->
+  <line x1="320" y1="95" x2="215" y2="145" stroke="#1e8449" stroke-width="2.5" marker-end="url(#arr-g2)"/>
+  <text x="225" y="128" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e8449">95%</text>
+
+  <line x1="380" y1="95" x2="485" y2="145" stroke="#d4ac0d" stroke-width="2.5" marker-end="url(#arr-y2)"/>
+  <text x="478" y="128" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a7d0a">5%</text>
+
+  <!-- ===== MONITORING ===== -->
+  <rect x="265" y="235" width="170" height="55" rx="8" fill="#f0e6ff" stroke="#7d3c98" stroke-width="2"/>
+  <text x="350" y="255" text-anchor="middle" font-size="12" font-weight="bold" fill="#6c3483">Monitoring</text>
+  <text x="350" y="270" text-anchor="middle" font-size="9" fill="#555">p99 latency, error rate,</text>
+  <text x="350" y="282" text-anchor="middle" font-size="9" fill="#555">LLM quality scores, cost/req</text>
+
+  <line x1="175" y1="200" x2="310" y2="235" stroke="#7d3c98" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-p2)"/>
+  <line x1="525" y1="200" x2="390" y2="235" stroke="#7d3c98" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-p2)"/>
+
+  <!-- ===== DECISION DIAMOND ===== -->
+  <polygon points="350,315 395,340 350,365 305,340" fill="#fdecea" stroke="#e74c3c" stroke-width="2"/>
+  <text x="350" y="337" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">SLO OK?</text>
+  <text x="350" y="350" text-anchor="middle" font-size="9" fill="#c0392b">p-value &lt; 0.05</text>
+
+  <line x1="350" y1="290" x2="350" y2="315" stroke="#7d3c98" stroke-width="1.5" marker-end="url(#arr-p2)"/>
+
+  <!-- Promote path -->
+  <line x1="395" y1="340" x2="460" y2="340" stroke="#27ae60" stroke-width="2" marker-end="url(#arr-g2)"/>
+  <text x="430" y="333" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">Yes</text>
+  <rect x="460" y="325" width="90" height="30" rx="5" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="505" y="344" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e8449">Promote</text>
+
+  <!-- Rollback path -->
+  <line x1="305" y1="340" x2="240" y2="340" stroke="#e74c3c" stroke-width="2" marker-end="url(#arr-r2)"/>
+  <text x="270" y="333" text-anchor="middle" font-size="10" font-weight="bold" fill="#e74c3c">No</text>
+  <rect x="150" y="325" width="90" height="30" rx="5" fill="#fdecea" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="195" y="344" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">Rollback</text>
+
+  <!-- ===== PROGRESSION BAND at bottom ===== -->
+  <text x="350" y="388" text-anchor="middle" font-size="11" font-weight="bold" fill="#444">Traffic Progression: </text>
+  <rect x="30" y="370" width="60" height="22" rx="3" fill="#fef9e7" stroke="#d4ac0d"/>
+  <text x="60" y="386" text-anchor="middle" font-size="10" fill="#9a7d0a">5%  Day 0</text>
+  <line x1="90" y1="381" x2="118" y2="381" stroke="#d4ac0d" stroke-width="1.5" marker-end="url(#arr-y2)"/>
+  <rect x="118" y="370" width="60" height="22" rx="3" fill="#fef9e7" stroke="#d4ac0d"/>
+  <text x="148" y="386" text-anchor="middle" font-size="10" fill="#9a7d0a">25%  Day 1</text>
+  <line x1="178" y1="381" x2="206" y2="381" stroke="#d4ac0d" stroke-width="1.5" marker-end="url(#arr-y2)"/>
+  <rect x="206" y="370" width="60" height="22" rx="3" fill="#fef9e7" stroke="#d4ac0d"/>
+  <text x="236" y="386" text-anchor="middle" font-size="10" fill="#9a7d0a">50%  Day 2</text>
+  <line x1="266" y1="381" x2="294" y2="381" stroke="#d4ac0d" stroke-width="1.5" marker-end="url(#arr-y2)"/>
+  <rect x="294" y="370" width="60" height="22" rx="3" fill="#fef9e7" stroke="#d4ac0d"/>
+  <text x="324" y="386" text-anchor="middle" font-size="10" fill="#9a7d0a">75%  Day 3</text>
+  <line x1="354" y1="381" x2="382" y2="381" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arr-g2)"/>
+  <rect x="382" y="370" width="60" height="22" rx="3" fill="#d5f5e3" stroke="#27ae60"/>
+  <text x="412" y="386" text-anchor="middle" font-size="10" fill="#1e8449">100% Day 4</text>
+
+  <!-- Shadow mode note -->
+  <rect x="455" y="370" width="230" height="22" rx="3" fill="#fff3cd" stroke="#f39c12" stroke-width="1"/>
+  <text x="570" y="385" text-anchor="middle" font-size="9" fill="#7d4400">Shadow mode: 0% user impact, 100% traffic mirrored</text>
+
+  <!-- Arrowhead defs -->
+  <defs>
+    <marker id="arr-g2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#27ae60"/>
+    </marker>
+    <marker id="arr-y2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#d4ac0d"/>
+    </marker>
+    <marker id="arr-p2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7d3c98"/>
+    </marker>
+    <marker id="arr-r2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
+    </marker>
+  </defs>
+</svg>

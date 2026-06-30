@@ -1,0 +1,112 @@
+<svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="760" height="380" fill="#ffffff"/>
+  <text x="380" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">2D Convolution: Sliding Kernel Window</text>
+
+  <!-- INPUT GRID (5x5) -->
+  <text x="90" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a2e">Input I (5×5)</text>
+  <!-- Grid cells -->
+  <!-- Row 0 -->
+  <rect x="30" y="62" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <rect x="74" y="62" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <rect x="118" y="62" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <rect x="162" y="62" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <rect x="206" y="62" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <!-- Row 1 -->
+  <rect x="30" y="106" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <rect x="74" y="106" width="44" height="44" fill="#fff2cc" stroke="#e6a817" stroke-width="2.5"/>
+  <rect x="118" y="106" width="44" height="44" fill="#fff2cc" stroke="#e6a817" stroke-width="2.5"/>
+  <rect x="162" y="106" width="44" height="44" fill="#fff2cc" stroke="#e6a817" stroke-width="2.5"/>
+  <rect x="206" y="106" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <!-- Row 2 -->
+  <rect x="30" y="150" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <rect x="74" y="150" width="44" height="44" fill="#fff2cc" stroke="#e6a817" stroke-width="2.5"/>
+  <rect x="118" y="150" width="44" height="44" fill="#fff2cc" stroke="#e6a817" stroke-width="2.5"/>
+  <rect x="162" y="150" width="44" height="44" fill="#fff2cc" stroke="#e6a817" stroke-width="2.5"/>
+  <rect x="206" y="150" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <!-- Row 3 -->
+  <rect x="30" y="194" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <rect x="74" y="194" width="44" height="44" fill="#fff2cc" stroke="#e6a817" stroke-width="2.5"/>
+  <rect x="118" y="194" width="44" height="44" fill="#fff2cc" stroke="#e6a817" stroke-width="2.5"/>
+  <rect x="162" y="194" width="44" height="44" fill="#fff2cc" stroke="#e6a817" stroke-width="2.5"/>
+  <rect x="206" y="194" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <!-- Row 4 -->
+  <rect x="30" y="238" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <rect x="206" y="238" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <rect x="74" y="238" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <rect x="118" y="238" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+  <rect x="162" y="238" width="44" height="44" fill="#cfe2f3" stroke="#5b9bd5" stroke-width="1.5"/>
+
+  <!-- Input values (subset) -->
+  <text x="52" y="88" text-anchor="middle" font-size="11" fill="#444">1</text>
+  <text x="96" y="88" text-anchor="middle" font-size="11" fill="#444">0</text>
+  <text x="140" y="88" text-anchor="middle" font-size="11" fill="#444">2</text>
+  <text x="184" y="88" text-anchor="middle" font-size="11" fill="#444">1</text>
+  <text x="228" y="88" text-anchor="middle" font-size="11" fill="#444">0</text>
+  <text x="52" y="132" text-anchor="middle" font-size="11" fill="#444">0</text>
+  <text x="96" y="132" text-anchor="middle" font-size="11" fill="#e6a817" font-weight="bold">3</text>
+  <text x="140" y="132" text-anchor="middle" font-size="11" fill="#e6a817" font-weight="bold">1</text>
+  <text x="184" y="132" text-anchor="middle" font-size="11" fill="#e6a817" font-weight="bold">2</text>
+  <text x="228" y="132" text-anchor="middle" font-size="11" fill="#444">1</text>
+  <text x="52" y="176" text-anchor="middle" font-size="11" fill="#444">1</text>
+  <text x="96" y="176" text-anchor="middle" font-size="11" fill="#e6a817" font-weight="bold">0</text>
+  <text x="140" y="176" text-anchor="middle" font-size="11" fill="#e6a817" font-weight="bold">1</text>
+  <text x="184" y="176" text-anchor="middle" font-size="11" fill="#e6a817" font-weight="bold">4</text>
+  <text x="228" y="176" text-anchor="middle" font-size="11" fill="#444">0</text>
+  <text x="52" y="220" text-anchor="middle" font-size="11" fill="#444">2</text>
+  <text x="96" y="220" text-anchor="middle" font-size="11" fill="#e6a817" font-weight="bold">2</text>
+  <text x="140" y="220" text-anchor="middle" font-size="11" fill="#e6a817" font-weight="bold">0</text>
+  <text x="184" y="220" text-anchor="middle" font-size="11" fill="#e6a817" font-weight="bold">1</text>
+  <text x="228" y="220" text-anchor="middle" font-size="11" fill="#444">3</text>
+
+  <!-- KERNEL (3x3) -->
+  <text x="380" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a2e">Kernel K (3×3)</text>
+  <rect x="335" y="90" width="44" height="44" fill="#d0f0c0" stroke="#28a745" stroke-width="1.5"/>
+  <rect x="379" y="90" width="44" height="44" fill="#d0f0c0" stroke="#28a745" stroke-width="1.5"/>
+  <rect x="423" y="90" width="44" height="44" fill="#d0f0c0" stroke="#28a745" stroke-width="1.5"/>
+  <rect x="335" y="134" width="44" height="44" fill="#d0f0c0" stroke="#28a745" stroke-width="1.5"/>
+  <rect x="379" y="134" width="44" height="44" fill="#d0f0c0" stroke="#28a745" stroke-width="1.5"/>
+  <rect x="423" y="134" width="44" height="44" fill="#d0f0c0" stroke="#28a745" stroke-width="1.5"/>
+  <rect x="335" y="178" width="44" height="44" fill="#d0f0c0" stroke="#28a745" stroke-width="1.5"/>
+  <rect x="379" y="178" width="44" height="44" fill="#d0f0c0" stroke="#28a745" stroke-width="1.5"/>
+  <rect x="423" y="178" width="44" height="44" fill="#d0f0c0" stroke="#28a745" stroke-width="1.5"/>
+
+  <text x="357" y="116" text-anchor="middle" font-size="13" fill="#1a1a2e">1</text>
+  <text x="401" y="116" text-anchor="middle" font-size="13" fill="#1a1a2e">0</text>
+  <text x="445" y="116" text-anchor="middle" font-size="13" fill="#1a1a2e">-1</text>
+  <text x="357" y="160" text-anchor="middle" font-size="13" fill="#1a1a2e">1</text>
+  <text x="401" y="160" text-anchor="middle" font-size="13" fill="#1a1a2e">0</text>
+  <text x="445" y="160" text-anchor="middle" font-size="13" fill="#1a1a2e">-1</text>
+  <text x="357" y="204" text-anchor="middle" font-size="13" fill="#1a1a2e">1</text>
+  <text x="401" y="204" text-anchor="middle" font-size="13" fill="#1a1a2e">0</text>
+  <text x="445" y="204" text-anchor="middle" font-size="13" fill="#1a1a2e">-1</text>
+  <text x="380" y="240" text-anchor="middle" font-size="11" fill="#666">(vertical-edge detector)</text>
+
+  <!-- OUTPUT GRID (3x3, from valid convolution) -->
+  <text x="630" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a2e">Output (3×3)</text>
+  <rect x="585" y="62" width="44" height="44" fill="#ffe0e0" stroke="#dc3545" stroke-width="1.5"/>
+  <rect x="629" y="62" width="44" height="44" fill="#ffe0e0" stroke="#dc3545" stroke-width="1.5"/>
+  <rect x="673" y="62" width="44" height="44" fill="#ffe0e0" stroke="#dc3545" stroke-width="1.5"/>
+  <rect x="585" y="106" width="44" height="44" fill="#ffe0e0" stroke="#dc3545" stroke-width="1.5"/>
+  <rect x="629" y="106" width="44" height="44" fill="#ffa0a0" stroke="#dc3545" stroke-width="2.5"/>
+  <rect x="673" y="106" width="44" height="44" fill="#ffe0e0" stroke="#dc3545" stroke-width="1.5"/>
+  <rect x="585" y="150" width="44" height="44" fill="#ffe0e0" stroke="#dc3545" stroke-width="1.5"/>
+  <rect x="629" y="150" width="44" height="44" fill="#ffe0e0" stroke="#dc3545" stroke-width="1.5"/>
+  <rect x="673" y="150" width="44" height="44" fill="#ffe0e0" stroke="#dc3545" stroke-width="1.5"/>
+
+  <text x="607" y="88" text-anchor="middle" font-size="11" fill="#333">?</text>
+  <text x="651" y="88" text-anchor="middle" font-size="11" fill="#333">?</text>
+  <text x="695" y="88" text-anchor="middle" font-size="11" fill="#333">?</text>
+  <text x="607" y="132" text-anchor="middle" font-size="11" fill="#333">?</text>
+  <text x="651" y="132" text-anchor="middle" font-size="11" fill="#c00" font-weight="bold">4</text>
+  <text x="695" y="132" text-anchor="middle" font-size="11" fill="#333">?</text>
+  <text x="607" y="176" text-anchor="middle" font-size="11" fill="#333">?</text>
+  <text x="651" y="176" text-anchor="middle" font-size="11" fill="#333">?</text>
+  <text x="695" y="176" text-anchor="middle" font-size="11" fill="#333">?</text>
+
+  <!-- Calculation annotation -->
+  <rect x="300" y="280" width="440" height="80" rx="8" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1"/>
+  <text x="520" y="300" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a2e">Computation at position (1,1)</text>
+  <text x="310" y="320" font-size="11" fill="#333">(I*K)₁,₁ = 3·1 + 1·0 + 2·(-1) + 0·1 + 1·0 + 4·(-1) + 2·1 + 0·0 + 1·(-1)</text>
+  <text x="310" y="340" font-size="11" fill="#333">= 3 + 0 - 2 + 0 + 0 - 4 + 2 + 0 - 1 = -2   |output size: ⌊(N-K)/S⌋+1 = ⌊(5-3)/1⌋+1 = 3</text>
+  <text x="310" y="358" font-size="10" fill="#666">Padding=0, Stride=1 → (5-3+0)/1+1 = 3; same padding would give 5×5 output</text>
+</svg>

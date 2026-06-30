@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" font-family="'Segoe UI', Arial, sans-serif">
+  <!-- Background -->
+  <rect width="900" height="320" fill="#ffffff" rx="8" ry="8"/>
+
+  <!-- Title -->
+  <text x="450" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">Prompt Engineering Technique Hierarchy</text>
+
+  <!-- ===== TOP ROW BOXES ===== -->
+
+  <!-- Box 1: Zero-shot -->
+  <rect x="20" y="55" width="110" height="52" rx="8" ry="8" fill="#e8f4fd" stroke="#2980b9" stroke-width="1.8"/>
+  <text x="75" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a5276">Zero-shot</text>
+  <text x="75" y="95" text-anchor="middle" font-size="10" fill="#2c3e50">No examples</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="130" y1="81" x2="158" y2="81" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 2: Few-shot -->
+  <rect x="158" y="55" width="110" height="52" rx="8" ry="8" fill="#e8f8f5" stroke="#27ae60" stroke-width="1.8"/>
+  <text x="213" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#145a32">Few-shot</text>
+  <text x="213" y="95" text-anchor="middle" font-size="10" fill="#2c3e50">k examples (ICL)</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="268" y1="81" x2="296" y2="81" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 3: CoT (highlighted) -->
+  <rect x="296" y="48" width="130" height="66" rx="8" ry="8" fill="#fef9e7" stroke="#f39c12" stroke-width="2.2"/>
+  <text x="361" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#7d6608">Chain-of-Thought</text>
+  <text x="361" y="88" text-anchor="middle" font-size="10" fill="#2c3e50">"Let's think step</text>
+  <text x="361" y="103" text-anchor="middle" font-size="10" fill="#2c3e50">by step"</text>
+
+  <!-- Arrow 3→4 -->
+  <line x1="426" y1="81" x2="454" y2="81" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 4: Self-Consistency -->
+  <rect x="454" y="55" width="120" height="52" rx="8" ry="8" fill="#f5eef8" stroke="#8e44ad" stroke-width="1.8"/>
+  <text x="514" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a235a">Self-</text>
+  <text x="514" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a235a">Consistency</text>
+  <text x="514" y="105" text-anchor="middle" font-size="10" fill="#2c3e50">N paths + vote</text>
+
+  <!-- Arrow 4→5 -->
+  <line x1="574" y1="81" x2="602" y2="81" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 5: Decomposition -->
+  <rect x="602" y="55" width="115" height="52" rx="8" ry="8" fill="#fdebd0" stroke="#e67e22" stroke-width="1.8"/>
+  <text x="659" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#6e2f00">Decomposition</text>
+  <text x="659" y="92" text-anchor="middle" font-size="10" fill="#2c3e50">Least-to-most</text>
+  <text x="659" y="105" text-anchor="middle" font-size="10" fill="#2c3e50">/ ToT</text>
+
+  <!-- Arrow 5→6 -->
+  <line x1="717" y1="81" x2="745" y2="81" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 6: Structured/Role -->
+  <rect x="745" y="55" width="130" height="52" rx="8" ry="8" fill="#eafaf1" stroke="#1abc9c" stroke-width="1.8"/>
+  <text x="810" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#0e6655">Structured /</text>
+  <text x="810" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#0e6655">Role Prompting</text>
+  <text x="810" y="105" text-anchor="middle" font-size="10" fill="#2c3e50">XML · JSON · Persona</text>
+
+  <!-- ===== REACT SUB-DIAGRAM UNDER CoT ===== -->
+
+  <!-- Vertical drop from CoT box -->
+  <line x1="361" y1="114" x2="361" y2="148" stroke="#f39c12" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+  <!-- Sub-title label -->
+  <text x="361" y="145" text-anchor="middle" font-size="10" font-style="italic" fill="#7d6608">ReAct loop (CoT + Action)</text>
+
+  <!-- React box 1: Thought -->
+  <rect x="205" y="162" width="95" height="42" rx="6" ry="6" fill="#fff8e1" stroke="#f39c12" stroke-width="1.6"/>
+  <text x="252" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#7d6608">Thought</text>
+  <text x="252" y="196" text-anchor="middle" font-size="9" fill="#5d4037">Reason about state</text>
+
+  <!-- Arrow Thought → Action -->
+  <line x1="300" y1="183" x2="328" y2="183" stroke="#e67e22" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- React box 2: Action -->
+  <rect x="328" y="162" width="95" height="42" rx="6" ry="6" fill="#fff3e0" stroke="#e67e22" stroke-width="1.6"/>
+  <text x="375" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#6e2f00">Action</text>
+  <text x="375" y="196" text-anchor="middle" font-size="9" fill="#5d4037">Call tool / API</text>
+
+  <!-- Arrow Action → Observation -->
+  <line x1="423" y1="183" x2="451" y2="183" stroke="#e67e22" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- React box 3: Observation -->
+  <rect x="451" y="162" width="105" height="42" rx="6" ry="6" fill="#fce4ec" stroke="#c0392b" stroke-width="1.6"/>
+  <text x="503" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#641e16">Observation</text>
+  <text x="503" y="196" text-anchor="middle" font-size="9" fill="#5d4037">Tool result / env</text>
+
+  <!-- Curved feedback arrow: Observation → Thought -->
+  <path d="M 503 204 Q 503 235 375 235 Q 252 235 252 204" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow3)"/>
+  <text x="378" y="248" text-anchor="middle" font-size="9" fill="#c0392b" font-style="italic">loop until done</text>
+
+  <!-- Connector line from CoT bottom to Thought -->
+  <line x1="361" y1="148" x2="252" y2="162" stroke="#f39c12" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- ===== LEGEND ===== -->
+  <rect x="20" y="275" width="860" height="36" rx="6" ry="6" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1"/>
+  <text x="35" y="295" font-size="10" fill="#555">Complexity / capability increases left → right</text>
+  <rect x="260" y="283" width="12" height="12" rx="2" fill="#e8f4fd" stroke="#2980b9" stroke-width="1.2"/>
+  <text x="277" y="294" font-size="10" fill="#555">Simple</text>
+  <rect x="330" y="283" width="12" height="12" rx="2" fill="#fef9e7" stroke="#f39c12" stroke-width="1.2"/>
+  <text x="347" y="294" font-size="10" fill="#555">Reasoning</text>
+  <rect x="420" y="283" width="12" height="12" rx="2" fill="#f5eef8" stroke="#8e44ad" stroke-width="1.2"/>
+  <text x="437" y="294" font-size="10" fill="#555">Ensemble</text>
+  <rect x="510" y="283" width="12" height="12" rx="2" fill="#fdebd0" stroke="#e67e22" stroke-width="1.2"/>
+  <text x="527" y="294" font-size="10" fill="#555">Decompose</text>
+  <rect x="610" y="283" width="12" height="12" rx="2" fill="#eafaf1" stroke="#1abc9c" stroke-width="1.2"/>
+  <text x="627" y="294" font-size="10" fill="#555">Structure / Control</text>
+
+  <!-- Arrowhead markers -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7f8c8d"/>
+    </marker>
+    <marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#e67e22"/>
+    </marker>
+    <marker id="arrow3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+</svg>

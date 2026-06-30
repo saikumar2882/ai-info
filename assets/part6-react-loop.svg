@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" font-family="system-ui, -apple-system, sans-serif">
+  <!-- White background -->
+  <rect width="700" height="400" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="350" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">ReAct Loop: Reasoning + Acting</text>
+
+  <!-- ====== NODES ====== -->
+
+  <!-- LLM node (center-left) -->
+  <rect x="30" y="155" width="130" height="60" rx="12" ry="12" fill="#e8eaf6" stroke="#3f51b5" stroke-width="2"/>
+  <text x="95" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a237e">LLM</text>
+  <text x="95" y="198" text-anchor="middle" font-size="10" fill="#3949ab">(Reason &amp; Plan)</text>
+
+  <!-- Action Selector node (top-center) -->
+  <rect x="255" y="60" width="150" height="60" rx="12" ry="12" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="330" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b5e20">Action</text>
+  <text x="330" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b5e20">Selector</text>
+
+  <!-- Tool Executor node (right) -->
+  <rect x="510" y="155" width="145" height="60" rx="12" ry="12" fill="#fff3e0" stroke="#fb8c00" stroke-width="2"/>
+  <text x="582" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">Tool</text>
+  <text x="582" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">Executor</text>
+
+  <!-- Memory Store node (bottom-left) -->
+  <rect x="30" y="290" width="130" height="60" rx="12" ry="12" fill="#fce4ec" stroke="#e91e63" stroke-width="2"/>
+  <text x="95" y="314" text-anchor="middle" font-size="13" font-weight="bold" fill="#880e4f">Memory</text>
+  <text x="95" y="332" text-anchor="middle" font-size="13" font-weight="bold" fill="#880e4f">Store</text>
+
+  <!-- Stopping Condition node (bottom-right) -->
+  <rect x="470" y="290" width="155" height="60" rx="12" ry="12" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
+  <text x="547" y="314" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a148c">Stopping</text>
+  <text x="547" y="332" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a148c">Condition</text>
+
+  <!-- ====== ARROWS ====== -->
+
+  <!-- LLM → Action Selector (Thought / blue) -->
+  <!-- from top of LLM (95, 155) up-right to bottom of Action Selector (330, 120) -->
+  <path d="M 95 155 Q 120 70 255 90" fill="none" stroke="#1565c0" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <text x="158" y="94" font-size="11" fill="#1565c0" font-weight="600">Thought</text>
+
+  <!-- Action Selector → Tool Executor (Action / green) -->
+  <!-- from right of Action Selector (405, 90) right to top of Tool Executor (560, 155) -->
+  <path d="M 405 90 Q 510 90 510 175" fill="none" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <text x="446" y="114" font-size="11" fill="#2e7d32" font-weight="600">Action</text>
+
+  <!-- Tool Executor → LLM (Observation / orange) -->
+  <!-- from bottom of Tool Executor (582, 215) down-left to right of LLM (160, 185) -->
+  <path d="M 582 215 Q 582 265 350 270 Q 220 270 160 185" fill="none" stroke="#e65100" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+  <text x="355" y="262" font-size="11" fill="#e65100" font-weight="600">Observation</text>
+
+  <!-- Memory Store ↔ LLM (bidirectional pink/red) -->
+  <!-- from right of Memory (160, 320) to bottom of LLM (95, 215) -->
+  <path d="M 95 215 L 95 290" fill="none" stroke="#c2185b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-pink)" marker-start="url(#arrow-pink-start)"/>
+  <text x="98" y="258" font-size="10" fill="#c2185b">recall /</text>
+  <text x="98" y="270" font-size="10" fill="#c2185b">store</text>
+
+  <!-- LLM → Stopping Condition (FINAL / purple) -->
+  <!-- from right of LLM (160, 185) across to left of Stopping Condition (470, 320) -->
+  <path d="M 160 185 Q 330 185 400 320 Q 435 320 470 320" fill="none" stroke="#7b1fa2" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+  <text x="310" y="185" font-size="11" fill="#7b1fa2" font-weight="700">FINAL</text>
+
+  <!-- ====== ARROWHEAD MARKERS ====== -->
+  <defs>
+    <!-- Blue arrowhead (Thought) -->
+    <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1565c0"/>
+    </marker>
+    <!-- Green arrowhead (Action) -->
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2e7d32"/>
+    </marker>
+    <!-- Orange arrowhead (Observation) -->
+    <marker id="arrow-orange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#e65100"/>
+    </marker>
+    <!-- Pink arrowhead end (Memory → LLM) -->
+    <marker id="arrow-pink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#c2185b"/>
+    </marker>
+    <!-- Pink arrowhead start (LLM → Memory) -->
+    <marker id="arrow-pink-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto-start-reverse">
+      <polygon points="0 0, 8 3, 0 6" fill="#c2185b"/>
+    </marker>
+    <!-- Purple arrowhead (FINAL) -->
+    <marker id="arrow-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7b1fa2"/>
+    </marker>
+  </defs>
+
+  <!-- ====== LEGEND ====== -->
+  <rect x="220" y="340" width="260" height="50" rx="8" ry="8" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="350" y="358" text-anchor="middle" font-size="10" font-weight="bold" fill="#424242">Legend</text>
+  <!-- Blue -->
+  <line x1="232" y1="372" x2="252" y2="372" stroke="#1565c0" stroke-width="2.5"/>
+  <text x="256" y="375" font-size="9" fill="#1565c0">Thought</text>
+  <!-- Green -->
+  <line x1="305" y1="372" x2="325" y2="372" stroke="#2e7d32" stroke-width="2.5"/>
+  <text x="329" y="375" font-size="9" fill="#2e7d32">Action</text>
+  <!-- Orange -->
+  <line x1="370" y1="372" x2="390" y2="372" stroke="#e65100" stroke-width="2.5"/>
+  <text x="394" y="375" font-size="9" fill="#e65100">Observation</text>
+  <!-- Purple dashed -->
+  <line x1="455" y1="372" x2="475" y2="372" stroke="#7b1fa2" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="0" y="0" transform="translate(0,0)"/><!-- spacer -->
+</svg>

@@ -1,0 +1,38 @@
+<svg viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="820" height="420" fill="#ffffff"/>
+  <text x="410" y="32" font-family="sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#111111">FlashAttention: tiled, IO-aware attention</text>
+
+  <!-- Standard attention (left) -->
+  <text x="200" y="68" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#b00020">Standard attention</text>
+  <rect x="60" y="84" width="280" height="120" fill="#fde7ea" stroke="#b00020" stroke-width="1.5" rx="6"/>
+  <text x="200" y="108" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#333333">Materialize full n x n matrix</text>
+  <rect x="120" y="120" width="160" height="64" fill="#ffffff" stroke="#b00020" stroke-width="1.2"/>
+  <text x="200" y="145" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#333333">S = QK^T  (n x n)</text>
+  <text x="200" y="165" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#333333">written to slow HBM</text>
+  <text x="200" y="230" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#b00020">O(n^2) HBM reads/writes</text>
+  <text x="200" y="248" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#b00020">memory-bound, OOM at long n</text>
+
+  <!-- FlashAttention (right) -->
+  <text x="610" y="68" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a7f37">FlashAttention</text>
+  <rect x="470" y="84" width="280" height="120" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.5" rx="6"/>
+  <text x="610" y="108" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#333333">Tile into blocks, keep in SRAM</text>
+  <rect x="500" y="120" width="50" height="64" fill="#ffffff" stroke="#1a7f37" stroke-width="1.2"/>
+  <rect x="558" y="120" width="50" height="64" fill="#ffffff" stroke="#1a7f37" stroke-width="1.2"/>
+  <rect x="616" y="120" width="50" height="64" fill="#ffffff" stroke="#1a7f37" stroke-width="1.2"/>
+  <rect x="674" y="120" width="50" height="64" fill="#ffffff" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="610" y="158" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333333">K/V blocks</text>
+  <text x="610" y="230" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1a7f37">O(n^2 / M) HBM access</text>
+  <text x="610" y="248" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1a7f37">never stores full matrix</text>
+
+  <!-- Online softmax bar -->
+  <rect x="60" y="290" width="690" height="100" fill="#eef2ff" stroke="#3b5bdb" stroke-width="1.5" rx="6"/>
+  <text x="405" y="314" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#3b5bdb">Online softmax (the key trick)</text>
+  <text x="405" y="338" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#333333">Stream K/V blocks; track running max m and running sum l per query row.</text>
+  <text x="405" y="358" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#333333">Rescale partial output O on each new block: m_new = max(m, blockmax); l, O rescaled by exp(m - m_new).</text>
+  <text x="405" y="378" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#333333">Exact result, never materializing the n x n scores. Backward pass recomputes blocks instead of storing.</text>
+
+  <!-- arrows -->
+  <line x1="340" y1="144" x2="370" y2="144" stroke="#888888" stroke-width="1.5"/>
+  <text x="408" y="148" font-family="sans-serif" font-size="22" text-anchor="middle" fill="#888888">&#8594;</text>
+  <line x1="440" y1="144" x2="470" y2="144" stroke="#888888" stroke-width="1.5"/>
+</svg>

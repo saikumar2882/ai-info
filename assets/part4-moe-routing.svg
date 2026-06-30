@@ -1,0 +1,107 @@
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="400" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#333"/>
+    </marker>
+    <marker id="arrgreen" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#27ae60"/>
+    </marker>
+    <marker id="arrgray" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#bbb"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="400" y="28" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1a1a2e">Mixture-of-Experts (MoE) Routing</text>
+
+  <!-- Token x -->
+  <rect x="20" y="165" width="75" height="50" rx="6" fill="#e8f4fd" stroke="#2980b9" stroke-width="2"/>
+  <text x="57" y="187" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2980b9">Token</text>
+  <text x="57" y="205" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2980b9">x</text>
+
+  <!-- Arrow to Router -->
+  <line x1="95" y1="190" x2="140" y2="190" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Router box -->
+  <rect x="140" y="155" width="110" height="70" rx="6" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+  <text x="195" y="181" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e67e22">Router</text>
+  <text x="195" y="198" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#777">(linear gate)</text>
+  <text x="195" y="213" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#777">softmax(Wx)</text>
+
+  <!-- Arrow from router to scores -->
+  <line x1="250" y1="190" x2="295" y2="190" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="272" y="183" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#666">scores</text>
+
+  <!-- Expert score bars / labels: 5 experts -->
+  <!-- Expert 1 (not selected) -->
+  <rect x="295" y="75" width="95" height="40" rx="5" fill="#f0f0f0" stroke="#bbb" stroke-width="1.5"/>
+  <text x="342" y="92" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#999">Expert 1</text>
+  <text x="342" y="108" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#bbb">score: 0.08</text>
+
+  <!-- Expert 2 (TOP-2 selected) -->
+  <rect x="295" y="128" width="95" height="40" rx="5" fill="#d5f5e3" stroke="#27ae60" stroke-width="2.5"/>
+  <text x="342" y="145" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#27ae60">Expert 2 ★</text>
+  <text x="342" y="161" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#27ae60">score: 0.41</text>
+
+  <!-- Expert 3 (not selected) -->
+  <rect x="295" y="181" width="95" height="40" rx="5" fill="#f0f0f0" stroke="#bbb" stroke-width="1.5"/>
+  <text x="342" y="198" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#999">Expert 3</text>
+  <text x="342" y="214" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#bbb">score: 0.12</text>
+
+  <!-- Expert 4 (TOP-2 selected) -->
+  <rect x="295" y="234" width="95" height="40" rx="5" fill="#d5f5e3" stroke="#27ae60" stroke-width="2.5"/>
+  <text x="342" y="251" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#27ae60">Expert 4 ★</text>
+  <text x="342" y="267" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#27ae60">score: 0.33</text>
+
+  <!-- Expert 5 (not selected) -->
+  <rect x="295" y="287" width="95" height="40" rx="5" fill="#f0f0f0" stroke="#bbb" stroke-width="1.5"/>
+  <text x="342" y="304" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#999">Expert 5</text>
+  <text x="342" y="320" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#bbb">score: 0.06</text>
+
+  <!-- "top-2" label -->
+  <text x="342" y="355" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#27ae60" font-weight="bold">top-2 selected</text>
+
+  <!-- Lines from router to experts -->
+  <line x1="295" y1="190" x2="295" y2="95" stroke="#bbb" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="295" y1="95" x2="295" y2="95" stroke="#bbb" stroke-width="1"/>
+
+  <line x1="295" y1="148" x2="295" y2="148" stroke="#27ae60" stroke-width="2"/>
+  <line x1="295" y1="254" x2="295" y2="254" stroke="#27ae60" stroke-width="2"/>
+
+  <!-- Arrows from selected experts to FFN boxes -->
+  <line x1="390" y1="148" x2="445" y2="175" stroke="#27ae60" stroke-width="2" marker-end="url(#arrgreen)"/>
+  <line x1="390" y1="254" x2="445" y2="210" stroke="#27ae60" stroke-width="2" marker-end="url(#arrgreen)"/>
+
+  <!-- FFN Expert 2 box -->
+  <rect x="445" y="140" width="100" height="45" rx="6" fill="#d5f5e3" stroke="#27ae60" stroke-width="2"/>
+  <text x="495" y="159" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#27ae60">FFN Expert 2</text>
+  <text x="495" y="175" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">w=0.55</text>
+
+  <!-- FFN Expert 4 box -->
+  <rect x="445" y="205" width="100" height="45" rx="6" fill="#d5f5e3" stroke="#27ae60" stroke-width="2"/>
+  <text x="495" y="224" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#27ae60">FFN Expert 4</text>
+  <text x="495" y="240" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">w=0.45</text>
+
+  <!-- Arrows to weighted sum -->
+  <line x1="545" y1="162" x2="595" y2="190" stroke="#27ae60" stroke-width="2" marker-end="url(#arrgreen)"/>
+  <line x1="545" y1="227" x2="595" y2="200" stroke="#27ae60" stroke-width="2" marker-end="url(#arrgreen)"/>
+
+  <!-- Weighted sum box -->
+  <rect x="595" y="162" width="90" height="55" rx="6" fill="#e8daef" stroke="#8e44ad" stroke-width="2"/>
+  <text x="640" y="183" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#8e44ad">Weighted</text>
+  <text x="640" y="198" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#8e44ad">Sum</text>
+  <text x="640" y="212" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#888">Σ w_i · E_i(x)</text>
+
+  <!-- Arrow to output -->
+  <line x1="685" y1="190" x2="735" y2="190" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Output box -->
+  <rect x="735" y="165" width="50" height="50" rx="6" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+  <text x="760" y="187" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#27ae60">Out</text>
+  <text x="760" y="205" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555">y</text>
+
+  <!-- Bottom note -->
+  <text x="400" y="380" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#999">Only top-k experts (here k=2) are activated per token, keeping compute sparse</text>
+</svg>

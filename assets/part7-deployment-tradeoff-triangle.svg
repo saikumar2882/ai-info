@@ -1,0 +1,92 @@
+<svg viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="600" height="520" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="300" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a2e">LLM Deployment Tradeoff Triangle</text>
+  <text x="300" y="52" text-anchor="middle" font-size="11" fill="#7f8c8d">Pick any two — optimizing all three simultaneously is very hard</text>
+
+  <!-- Triangle vertices:
+       Top: Quality (300, 90)
+       Bottom-left: Low Latency (90, 410)
+       Bottom-right: Low Cost (510, 410)
+  -->
+
+  <!-- Triangle fill with subtle gradient -->
+  <defs>
+    <radialGradient id="triGrad" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#f0f4ff"/>
+      <stop offset="100%" stop-color="#dce8ff"/>
+    </radialGradient>
+    <linearGradient id="edgeQ-L" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8e44ad"/>
+      <stop offset="100%" stop-color="#2980b9"/>
+    </linearGradient>
+  </defs>
+
+  <polygon points="300,90 90,410 510,410" fill="url(#triGrad)" stroke="#7f8c8d" stroke-width="1"/>
+
+  <!-- Triangle edges (colored) -->
+  <!-- Quality ↔ Low Latency -->
+  <line x1="300" y1="90" x2="90" y2="410" stroke="#8e44ad" stroke-width="3"/>
+  <!-- Quality ↔ Low Cost -->
+  <line x1="300" y1="90" x2="510" y2="410" stroke="#e74c3c" stroke-width="3"/>
+  <!-- Low Latency ↔ Low Cost -->
+  <line x1="90" y1="410" x2="510" y2="410" stroke="#2980b9" stroke-width="3"/>
+
+  <!-- VERTEX: Quality (top) -->
+  <circle cx="300" cy="90" r="28" fill="#8e44ad" stroke="#fff" stroke-width="2"/>
+  <text x="300" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">HIGH</text>
+  <text x="300" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">QUALITY</text>
+  <!-- Subtitle -->
+  <text x="300" y="138" text-anchor="middle" font-size="10" fill="#8e44ad">Large model · slow · expensive</text>
+  <text x="300" y="152" text-anchor="middle" font-size="10" fill="#8e44ad">GPT-4o, Claude 3.7, Gemini 1.5 Pro</text>
+
+  <!-- VERTEX: Low Latency (bottom-left) -->
+  <circle cx="90" cy="410" r="28" fill="#2980b9" stroke="#fff" stroke-width="2"/>
+  <text x="90" y="406" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">LOW</text>
+  <text x="90" y="420" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">LATENCY</text>
+  <!-- Subtitle -->
+  <text x="90" y="450" text-anchor="middle" font-size="10" fill="#2980b9">Small model · fast decode</text>
+  <text x="90" y="464" text-anchor="middle" font-size="10" fill="#2980b9">Streaming · speculative decoding</text>
+
+  <!-- VERTEX: Low Cost (bottom-right) -->
+  <circle cx="510" cy="410" r="28" fill="#e74c3c" stroke="#fff" stroke-width="2"/>
+  <text x="510" y="406" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">LOW</text>
+  <text x="510" y="420" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">COST</text>
+  <!-- Subtitle -->
+  <text x="510" y="450" text-anchor="middle" font-size="10" fill="#e74c3c">Quantized/distilled model</text>
+  <text x="510" y="464" text-anchor="middle" font-size="10" fill="#e74c3c">High-throughput batching</text>
+
+  <!-- Edge annotations (tradeoffs) -->
+  <!-- Left edge: Quality vs Latency -->
+  <text x="175" y="235" text-anchor="middle" font-size="10" fill="#6c3483" transform="rotate(-58,175,235)">Capability vs Speed</text>
+  <!-- Right edge: Quality vs Cost -->
+  <text x="425" y="235" text-anchor="middle" font-size="10" fill="#c0392b" transform="rotate(58,425,235)">Capability vs Efficiency</text>
+  <!-- Bottom edge: Latency vs Cost -->
+  <text x="300" y="435" text-anchor="middle" font-size="10" fill="#1a5276">Batching size (more=cheaper, slower TTFT)</text>
+
+  <!-- Center label -->
+  <text x="300" y="270" text-anchor="middle" font-size="14" font-weight="bold" fill="#555" opacity="0.5">Choose</text>
+  <text x="300" y="288" text-anchor="middle" font-size="14" font-weight="bold" fill="#555" opacity="0.5">Your</text>
+  <text x="300" y="306" text-anchor="middle" font-size="14" font-weight="bold" fill="#555" opacity="0.5">Trade-off</text>
+
+  <!-- Strategy sweet-spot dots -->
+  <!-- "Cascade" strategy: upper-left bias -->
+  <circle cx="220" cy="240" r="7" fill="#27ae60" stroke="#fff" stroke-width="1.5"/>
+  <text x="205" y="228" font-size="9" fill="#27ae60" font-weight="bold">Cascade</text>
+  <text x="205" y="239" font-size="8" fill="#27ae60">(small+large)</text>
+
+  <!-- "Semantic cache" strategy: lower-right bias -->
+  <circle cx="390" cy="330" r="7" fill="#f39c12" stroke="#fff" stroke-width="1.5"/>
+  <text x="400" y="328" font-size="9" fill="#f39c12" font-weight="bold">Caching</text>
+  <text x="400" y="339" font-size="8" fill="#f39c12">(skip LLM call)</text>
+
+  <!-- "Quantized self-host" strategy: lower-center -->
+  <circle cx="300" cy="360" r="7" fill="#16a085" stroke="#fff" stroke-width="1.5"/>
+  <text x="310" y="358" font-size="9" fill="#16a085" font-weight="bold">INT4 self-host</text>
+  <text x="310" y="369" font-size="8" fill="#16a085">(balance all three)</text>
+
+  <!-- Legend for sweet spots -->
+  <text x="300" y="494" text-anchor="middle" font-size="10" fill="#7f8c8d">Colored dots = strategic positions within the triangle</text>
+  <text x="300" y="508" text-anchor="middle" font-size="10" fill="#7f8c8d">Vertices are theoretical extremes; real systems live inside</text>
+</svg>

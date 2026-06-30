@@ -1,0 +1,56 @@
+<svg viewBox="0 0 880 470" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+<defs><marker id="ar9" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#475569"/></marker></defs>
+<rect width="880" height="470" fill="#ffffff"/>
+<text x="440" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Types of retrieval — including hierarchical (headings first, then detail)</text>
+
+<!-- naive -->
+<rect x="20" y="46" width="270" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="155" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">1. Naive (flat) retrieval</text>
+<text x="155" y="88" text-anchor="middle" font-size="10.5" fill="#64748b">query → top-k chunks → answer</text>
+<rect x="40" y="100" width="230" height="22" rx="4" fill="#fff" stroke="#94a3b8"/><text x="48" y="116" font-size="10">all chunks treated equally</text>
+<text x="155" y="150" text-anchor="middle" font-size="10.5" fill="#ef4444">simple, but misses keywords</text>
+<text x="155" y="168" text-anchor="middle" font-size="10.5" fill="#ef4444">&amp; loses document structure</text>
+
+<!-- hybrid + rerank -->
+<rect x="305" y="46" width="270" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="440" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">2. Hybrid + rerank</text>
+<rect x="320" y="82" width="115" height="30" rx="5" fill="#eef2ff" stroke="#6366f1"/><text x="377" y="101" text-anchor="middle" font-size="10">dense (vectors)</text>
+<rect x="445" y="82" width="115" height="30" rx="5" fill="#fff7ed" stroke="#f59e0b"/><text x="502" y="101" text-anchor="middle" font-size="10">keyword (BM25)</text>
+<line x1="377" y1="112" x2="430" y2="128" stroke="#475569" stroke-width="1.3" marker-end="url(#ar9)"/>
+<line x1="502" y1="112" x2="450" y2="128" stroke="#475569" stroke-width="1.3" marker-end="url(#ar9)"/>
+<rect x="360" y="130" width="160" height="28" rx="5" fill="#ecfdf5" stroke="#10b981"/><text x="440" y="148" text-anchor="middle" font-size="10">merge → cross-encoder rerank</text>
+<text x="440" y="180" text-anchor="middle" font-size="10.5" fill="#16a34a">best precision for most apps</text>
+
+<!-- hierarchical -->
+<rect x="590" y="46" width="270" height="150" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="725" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">3. Hierarchical retrieval</text>
+<text x="725" y="86" text-anchor="middle" font-size="10" fill="#64748b">search summaries/headings first,</text>
+<text x="725" y="100" text-anchor="middle" font-size="10" fill="#64748b">then drill into full detail</text>
+<rect x="640" y="110" width="170" height="24" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="725" y="126" text-anchor="middle" font-size="10">① match document/section summary</text>
+<line x1="725" y1="134" x2="725" y2="146" stroke="#475569" stroke-width="1.3" marker-end="url(#ar9)"/>
+<rect x="640" y="148" width="170" height="24" rx="4" fill="#bfdbfe" stroke="#3b82f6"/><text x="725" y="164" text-anchor="middle" font-size="10">② fetch only that section's chunks</text>
+<text x="725" y="188" text-anchor="middle" font-size="10.5" fill="#1d4ed8">precise + keeps structure</text>
+
+<!-- detailed hierarchical tree -->
+<text x="440" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">How hierarchical / "headings-first" retrieval works</text>
+<rect x="360" y="246" width="160" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="440" y="266" text-anchor="middle" font-size="11" font-weight="600">Document summaries</text><text x="440" y="280" text-anchor="middle" font-size="9.5" fill="#64748b">"Handbook: HR, Benefits, IT…"</text>
+
+<line x1="440" y1="286" x2="200" y2="318" stroke="#94a3b8" stroke-width="1.3"/>
+<line x1="440" y1="286" x2="440" y2="318" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="440" y1="286" x2="680" y2="318" stroke="#94a3b8" stroke-width="1.3"/>
+
+<g font-size="10">
+<rect x="120" y="320" width="160" height="34" rx="6" fill="#eff6ff" stroke="#93c5fd"/><text x="200" y="341" text-anchor="middle">Heading: HR policies</text>
+<rect x="360" y="320" width="160" height="34" rx="6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/><text x="440" y="338" text-anchor="middle" font-weight="600">Heading: Benefits ✓</text><text x="440" y="350" text-anchor="middle" font-size="8.5" fill="#1d4ed8">best match to query</text>
+<rect x="600" y="320" width="160" height="34" rx="6" fill="#eff6ff" stroke="#93c5fd"/><text x="680" y="341" text-anchor="middle">Heading: IT setup</text>
+</g>
+
+<line x1="440" y1="354" x2="360" y2="386" stroke="#1d4ed8" stroke-width="1.6"/>
+<line x1="440" y1="354" x2="520" y2="386" stroke="#1d4ed8" stroke-width="1.6"/>
+<g font-size="9.5">
+<rect x="300" y="388" width="120" height="30" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="360" y="407" text-anchor="middle">chunk: "401k match…"</text>
+<rect x="460" y="388" width="120" height="30" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="520" y="407" text-anchor="middle">chunk: "health plan…"</text>
+</g>
+<text x="440" y="440" text-anchor="middle" font-size="10.5" fill="#475569">Query "what's the 401k match?" → pick Benefits section first → then only its detailed chunks.</text>
+<text x="440" y="457" text-anchor="middle" font-size="10" fill="#94a3b8">Related patterns: parent-document / small-to-big, auto-merging, summary-index, recursive retrieval, RAPTOR trees.</text>
+</svg>
